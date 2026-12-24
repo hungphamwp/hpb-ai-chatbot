@@ -1,0 +1,97 @@
+/* HPB AI Chatbot - giao diện kiểu Zalo/Messenger. Nạp sau chat.css khi cài đặt "Giao diện" = messenger.
+   Màu lấy theo --hc-brand (màu nhận diện trong cài đặt); ảnh đại diện cạnh tin trả lời lấy theo --hc-avatar. */
+html body #hpb-ai-chat{--hc-border:#e3e7f6;--hc-soft:#f2f4fd;--hc-ink:#131a4f;--hc-muted:#6a7399;--hc-brand-2:var(--hc-brand);--hc-tint:#eef0f8;--hc-tint-2:#e2e6f3;--hc-line:#c3cbe6}
+@supports (color:color-mix(in srgb,red,blue)){html body #hpb-ai-chat{--hc-brand-2:color-mix(in srgb,var(--hc-brand) 72%,#1a1440);--hc-tint:color-mix(in srgb,var(--hc-brand) 9%,#fff);--hc-tint-2:color-mix(in srgb,var(--hc-brand) 16%,#fff);--hc-line:color-mix(in srgb,var(--hc-brand) 34%,#fff)}}
+html body #hpb-ai-chat .hc-window{border:0!important;border-radius:26px!important;background:#f5f7fd!important;box-shadow:0 30px 80px -20px rgba(19,26,79,.45),0 0 0 1px rgba(19,26,79,.06)!important}
+html body #hpb-ai-chat:has(.hc-window:not([hidden])) #hpb-chat-toggle{display:none!important}
+/* đầu khung */
+html body #hpb-ai-chat .hc-header{padding:18px 16px 16px 18px!important;gap:12px!important;background:linear-gradient(120deg,var(--hc-brand),var(--hc-brand-2))!important;color:#fff}
+html body #hpb-ai-chat .hc-avatar{flex:0 0 50px!important;width:50px!important;height:50px!important;border-radius:50%!important;overflow:visible!important;background:transparent!important;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+html body #hpb-ai-chat .hc-avatar img{width:50px!important;height:50px!important;max-width:50px!important;min-width:50px!important;border-radius:50%!important;object-position:center!important}
+html body #hpb-ai-chat .hc-avatar::after{content:"";position:absolute;right:-1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#3ddc97;border:2.5px solid #fff;z-index:2}
+html body #hpb-ai-chat .hc-brand strong{font-size:16.5px!important;font-weight:800!important;color:#fff!important;line-height:1.3!important}
+html body #hpb-ai-chat .hc-brand>span{margin-top:2px!important;font-size:12.5px!important;color:rgba(255,255,255,.88)!important}
+html body #hpb-ai-chat .hc-header .hc-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:20px!important;transition:background .2s}
+html body #hpb-ai-chat .hc-header .hc-icon:hover{background:rgba(255,255,255,.3)!important}
+/* thanh công cụ */
+html body #hpb-ai-chat .hc-toolbar{padding:10px 16px!important;gap:8px!important;background:#fff!important;border-bottom:1px solid var(--hc-border)!important}
+html body #hpb-ai-chat .hc-mode{display:inline-flex!important;align-items:center;gap:7px;font-size:10.5px!important;letter-spacing:.08em!important;color:var(--hc-brand)!important}
+html body #hpb-ai-chat .hc-mode::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc97}
+html body #hpb-ai-chat .hc-toolbar select{width:auto!important;min-width:104px!important;height:34px!important;padding:0 26px 0 12px!important;border:1px solid var(--hc-border)!important;border-radius:999px!important;background-color:#f5f7fd!important;font-size:12.5px!important;font-weight:600!important;color:var(--hc-ink)!important;line-height:32px!important;margin:0!important;box-shadow:none!important}
+html body #hpb-ai-chat .hc-toolbar button{min-height:34px!important;padding:0 13px!important;border-radius:999px!important;background:var(--hc-tint)!important;font-size:12.5px!important;font-weight:700!important;color:var(--hc-brand)!important;white-space:nowrap}
+html body #hpb-ai-chat .hc-toolbar button:hover{background:var(--hc-tint-2)!important}
+/* thân */
+html body #hpb-ai-chat .hc-body{padding:20px 16px!important;background:#f5f7fd!important}
+html body #hpb-ai-chat .hc-kicker{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--hc-tint);font-size:10.5px!important;letter-spacing:.08em!important;color:var(--hc-brand)!important}
+html body #hpb-ai-chat .hc-welcome h2{margin:14px 0 8px!important;font-size:24px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--hc-ink)!important}
+html body #hpb-ai-chat .hc-welcome p{font-size:14.5px!important;color:#515a80!important}
+html body #hpb-ai-chat .hc-prompts{gap:10px!important;margin-top:18px!important}
+html body #hpb-ai-chat .hc-prompts button{min-height:54px!important;padding:13px 14px 13px 16px!important;border:1px solid var(--hc-border)!important;border-radius:16px!important;background:#fff!important;font-size:14.5px!important;font-weight:600!important;color:var(--hc-ink)!important;box-shadow:0 6px 16px -12px rgba(19,26,79,.4);transition:transform .25s,border-color .25s,box-shadow .25s!important}
+html body #hpb-ai-chat .hc-prompts button span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--hc-tint);color:var(--hc-brand);font-size:14px;transition:background .25s,color .25s}
+html body #hpb-ai-chat .hc-prompts button:hover{transform:translateY(-2px);border-color:var(--hc-line)!important;box-shadow:0 14px 24px -14px rgba(19,26,79,.35)}
+html body #hpb-ai-chat .hc-prompts button:hover span{background:linear-gradient(135deg,var(--hc-brand),var(--hc-brand-2));color:#fff}
+/* tin nhắn */
+html body #hpb-ai-chat .hc-message{max-width:86%!important;margin-bottom:14px!important;font-size:14.5px!important}
+html body #hpb-ai-chat .hc-message.user{margin-left:auto!important}
+html body #hpb-ai-chat .hc-bubble{padding:12px 15px!important;border:0!important;border-radius:18px 18px 18px 6px!important;background:#fff!important;color:#1b2247!important;line-height:1.6!important;box-shadow:0 4px 14px -8px rgba(19,26,79,.35)}
+html body #hpb-ai-chat .user .hc-bubble{border-radius:18px 18px 6px 18px!important;background:linear-gradient(120deg,var(--hc-brand),var(--hc-brand-2))!important;color:#fff!important;box-shadow:0 8px 18px -10px rgba(19,26,79,.35)}
+html body #hpb-ai-chat .hc-meta{margin-top:6px!important;font-size:11px!important;color:#8a92b4!important}
+html body #hpb-ai-chat .hc-message-actions{gap:6px!important;margin-top:6px!important}
+html body #hpb-ai-chat .hc-message-actions button{min-height:28px!important;padding:4px 10px!important;border-radius:999px!important;background:#fff!important;border:1px solid var(--hc-border)!important;font-size:11.5px!important;color:#6a7399!important}
+html body #hpb-ai-chat .hc-message-actions button:hover{color:var(--hc-brand)!important;border-color:var(--hc-line)!important}
+html body #hpb-ai-chat .hc-message-actions button[aria-pressed="true"]{background:var(--hc-tint)!important;color:var(--hc-brand)!important;border-color:var(--hc-line)!important}
+html body #hpb-ai-chat .hc-source{margin-top:8px!important;padding:9px 12px 9px 34px!important;border:1px solid var(--hc-border)!important;border-radius:12px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2362687a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1'/%3E%3C/svg%3E") 11px 50%/15px no-repeat!important;font-size:12.5px!important;font-weight:600!important;color:var(--hc-brand)!important}
+html body #hpb-ai-chat .hc-message.system{margin-left:auto!important;margin-right:auto!important;max-width:92%!important;padding:7px 14px!important;border-radius:999px!important;background:#e9edfb!important;font-size:12px!important;color:#5b6488!important}
+/* nút nhanh + ô nhập */
+html body #hpb-ai-chat .hc-actions{padding:10px 14px 4px!important;gap:8px!important;background:#fff!important;border-top:1px solid var(--hc-border)}
+html body #hpb-ai-chat .hc-actions button{min-height:36px!important;padding:8px 14px!important;border:0!important;border-radius:999px!important;background:var(--hc-tint)!important;font-size:13px!important;font-weight:700!important;color:var(--hc-brand)!important;transition:background .2s}
+html body #hpb-ai-chat .hc-actions button:hover{background:var(--hc-tint-2)!important}
+html body #hpb-ai-chat .hc-actions #hc-more{margin-left:auto;background:#f2f4fd!important;color:#6a7399!important}
+html body #hpb-ai-chat .hc-composer{margin:0!important;padding:10px 14px 4px!important;gap:10px!important;border:0!important;border-radius:0!important;background:#fff!important;align-items:center!important;box-shadow:none!important}
+html body #hpb-ai-chat .hc-upload{width:40px!important;height:40px!important;flex:0 0 40px;border-radius:50%!important;background:#f2f4fd!important;color:#5b6488!important;font-size:20px!important}
+html body #hpb-ai-chat .hc-composer textarea{flex:1;min-height:46px!important;padding:12px 16px!important;border:1.5px solid var(--hc-border)!important;border-radius:23px!important;background:#f5f7fd!important;font-size:15px!important;line-height:1.4!important;color:var(--hc-ink)!important;box-shadow:none!important;margin:0!important;resize:none}
+html body #hpb-ai-chat .hc-composer textarea:focus{border-color:var(--hc-line)!important;background:#fff!important;box-shadow:0 0 0 4px var(--hc-tint-2)!important}
+html body #hpb-ai-chat .hc-send{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:linear-gradient(135deg,var(--hc-brand),var(--hc-brand-2))!important;color:#fff!important;box-shadow:0 10px 18px -10px rgba(19,26,79,.35);transition:transform .2s,opacity .2s}
+html body #hpb-ai-chat .hc-send:not(:disabled):hover{transform:scale(1.06)}
+html body #hpb-ai-chat .hc-send:disabled{opacity:.45!important;box-shadow:none}
+html body #hpb-ai-chat .hc-footer{padding:6px 16px 12px!important;background:#fff!important;font-size:10.5px!important;color:#9aa1c0!important}
+html body #hpb-ai-chat .hc-footer button{color:#6a7399!important}
+/* === Bong bóng kiểu Zalo / Messenger === */
+html body #hpb-ai-chat .hc-body{background:#fff!important;padding:16px 12px 10px!important}
+html body #hpb-ai-chat .hc-message{animation:hcVao .28s cubic-bezier(.2,.8,.3,1) both;margin-bottom:10px!important;max-width:82%!important}
+@keyframes hcVao{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+html body #hpb-ai-chat .hc-message.assistant,html body #hpb-ai-chat .hc-message.agent{position:relative;padding-left:38px!important;max-width:88%!important}
+html body #hpb-ai-chat .hc-message.assistant::before,html body #hpb-ai-chat .hc-message.agent::before{content:"";position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--hc-tint) var(--hc-avatar) center/cover no-repeat}
+html body #hpb-ai-chat .hc-bubble{background:#f0f2f5!important;box-shadow:none!important;border-radius:18px!important;padding:9px 13px!important;line-height:1.5!important;color:#081c36!important;font-size:15px!important;width:fit-content;max-width:100%}
+html body #hpb-ai-chat .hc-message.assistant .hc-bubble,html body #hpb-ai-chat .hc-message.agent .hc-bubble{border-top-left-radius:6px!important}
+html body #hpb-ai-chat .user .hc-bubble{background:linear-gradient(135deg,var(--hc-brand),var(--hc-brand-2))!important;color:#fff!important;box-shadow:none!important;border-radius:18px 18px 6px 18px!important;margin-left:auto}
+html body #hpb-ai-chat .hc-meta{margin-top:3px!important;padding:0 4px;font-size:10.5px!important;color:#9aa3b8!important}
+/* 3 chấm đang soạn tin: bong bóng trả lời còn trống */
+html body #hpb-ai-chat .hc-message.assistant .hc-bubble:empty{display:flex!important;align-items:center;width:58px!important;height:36px!important;padding:0!important;justify-content:center;background:#f0f2f5 radial-gradient(circle 4px,#8a93a8 96%,transparent) 0 0/0 0 no-repeat!important}
+html body #hpb-ai-chat .hc-message.assistant .hc-bubble:empty::before,html body #hpb-ai-chat .hc-message.assistant .hc-bubble:empty::after{content:"";width:8px;height:8px;border-radius:50%;background:#8a93a8;animation:hcGo 1.2s ease-in-out infinite}
+html body #hpb-ai-chat .hc-message.assistant .hc-bubble:empty::before{box-shadow:13px 0 0 #8a93a8;margin-right:18px;animation-name:hcGo1}
+html body #hpb-ai-chat .hc-message.assistant .hc-bubble:empty::after{animation-delay:.4s}
+@keyframes hcGo{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-5px);opacity:1}}
+@keyframes hcGo1{0%,60%,100%{transform:translateY(0);box-shadow:13px 0 0 rgba(138,147,168,.55);opacity:.55}15%{box-shadow:13px 0 0 rgba(138,147,168,.55)}30%{transform:translateY(-5px);opacity:1}45%{box-shadow:13px -5px 0 #8a93a8}}
+html body #hpb-ai-chat .hc-message:has(.hc-bubble:empty) .hc-meta,html body #hpb-ai-chat .hc-message:has(.hc-bubble:empty) .hc-message-actions{display:none!important}
+html body #hpb-ai-chat.hc-typing #hc-status{display:none!important}
+/* nút Sao chép / Hữu ích: gọn, chỉ rõ khi rê chuột (máy tính) */
+html body #hpb-ai-chat .hc-message-actions{margin-top:4px!important}
+html body #hpb-ai-chat .hc-message-actions button{min-height:24px!important;padding:2px 9px!important;font-size:11px!important;border:0!important;background:transparent!important;color:#8a93a8!important}
+@media (hover:hover){html body #hpb-ai-chat .hc-message-actions{opacity:0;transition:opacity .2s}html body #hpb-ai-chat .hc-message:hover .hc-message-actions,html body #hpb-ai-chat .hc-message:last-child .hc-message-actions{opacity:1}}
+html body #hpb-ai-chat .hc-source{background-color:#f5f7fd!important}
+html body #hpb-ai-chat .hc-message.system{background:transparent!important;color:#8a93a8!important;font-size:11.5px!important}
+html body #hpb-ai-chat .hc-brand>span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#3ddc97;vertical-align:1px}
+html body #hpb-ai-chat .hc-composer textarea{background:#f0f2f5!important;border-color:transparent!important}
+@media (prefers-reduced-motion:reduce){html body #hpb-ai-chat .hc-message,html body #hpb-ai-chat .hc-bubble:empty::before,html body #hpb-ai-chat .hc-bubble:empty::after{animation:none!important}}
+@media (max-width:549px){
+html body #hpb-ai-chat .hc-window{border-radius:20px!important}
+html body #hpb-ai-chat .hc-header{padding:12px 12px 12px 14px!important}
+html body #hpb-ai-chat .hc-avatar,html body #hpb-ai-chat .hc-avatar img{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex-basis:44px!important}
+html body #hpb-ai-chat .hc-mode{display:none!important}
+html body #hpb-ai-chat .hc-welcome h2{font-size:21px!important}
+}
+/* nút Gọi / Zalo */
+html body #hpb-ai-chat .hc-actions a.hc-contact{min-height:36px!important;padding:8px 14px!important;border:1px solid var(--hc-line)!important;border-radius:999px!important;background:#fff!important;font-size:13px!important;font-weight:700!important;color:var(--hc-brand)!important;text-decoration:none!important}
+html body #hpb-ai-chat .hc-actions a.hc-contact:hover{background:var(--hc-tint)!important}
+
