@@ -8,20 +8,20 @@ const ve=p=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke=
 const I={cuoi:'<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500q3.500 3.500 7 0"/><path d="M9 9.500v.6M15 9.500v.6" stroke-width="2.600"/>',tra:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>',tim:'<path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>',them:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'};
 const N=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const nut=(cls,label,html)=>{const b=N('button',cls);b.type='button';b.setAttribute('aria-label',label);b.title=label;b.innerHTML=html;return b};
-const src=id=>C.base+encodeURIComponent(id)+'.svg?v='+(C.v||'');
+const src=id=>C.base+encodeURIComponent(id)+'.webp?v='+(C.v||'');
 const tenSt=id=>(C.stickers.find(s=>s.id===id)||{}).name||id;
-function anh(id){const i=N('img','tt-sticker');i.src=src(id);i.alt='Sticker '+tenSt(id);i.width=i.height=132;i.draggable=false;return i}
+function anh(id){const i=N('img','tt-sticker');i.src=src(id);i.alt='Sticker '+tenSt(id);i.width=i.height=150;i.draggable=false;i.dataset.d=id.replace('meo-','');return i}
 function pill(bubble,r,mine){
  bubble.querySelector(':scope>.tt-pill')?.remove();const ds=[r?.user,r?.agent].filter(Boolean);bubble.classList.toggle('tt-co',!!ds.length);if(!ds.length)return null;
  const p=N('button','tt-pill',[...new Set(ds)].join(''));p.type='button';if(ds.length>1)p.append(N('span','',String(ds.length)));p.setAttribute('aria-label',(mine?'Bỏ hoặc đổi cảm xúc: ':'Cảm xúc: ')+ds.join(' '));bubble.append(p);return p}
 /* bảng sticker + emoji dùng chung */
 function bang(chon,them,t){
  const p=N('div','tt-bang');p.hidden=true;const tab=N('div','tt-tab'),o=N('div','tt-o');let xong='';
- const mo=k=>{if(xong===k)return;xong=k;[...tab.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));o.className='tt-o tt-'+k;o.replaceChildren();o.scrollTop=0;
-  if(k==='st')C.stickers.forEach(s=>{const b=nut('',s.name,'');const i=anh(s.id);i.alt='';i.width=i.height=84;b.append(i);b.onclick=()=>{p.hidden=true;chon(s.id)};o.append(b)});
+ const mo=k=>{if(xong===k)return;xong=k;[...tab.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));o.className='tt-o '+(k==='em'?'tt-em':'tt-st');o.replaceChildren();o.scrollTop=0;
+  if(k!=='em')C.stickers.filter(s=>s.bo===k).forEach(s=>{const b=nut('',s.name,'');const i=anh(s.id);i.alt='';i.width=i.height=84;b.append(i);b.onclick=()=>{p.hidden=true;chon(s.id)};o.append(b)});
   else EMO.forEach(e=>{const b=N('button','',e);b.type='button';b.onclick=()=>them(e);o.append(b)})};
- [['st','Sticker'],['em',t('Biểu cảm','Emoji')]].forEach(([k,n])=>{const b=N('button','',n);b.type='button';b.dataset.k=k;b.onclick=()=>mo(k);tab.append(b)});
- p.append(tab,o);p.mo=()=>{p.hidden=!p.hidden;tab.children[1].textContent=t('Biểu cảm','Emoji');if(!p.hidden&&!xong)mo('st')};return p}
+ [['ngua',t('Ngựa con','Pony')],['meo',t('Mèo con','Kitten')],['em',t('Biểu cảm','Emoji')]].forEach(([k,n])=>{const b=N('button','',n);b.type='button';b.dataset.k=k;b.onclick=()=>mo(k);tab.append(b)});
+ p.append(tab,o);p.mo=()=>{p.hidden=!p.hidden;[t('Ngựa con','Pony'),t('Mèo con','Kitten'),t('Biểu cảm','Emoji')].forEach((n,k)=>{tab.children[k].textContent=n});if(!p.hidden&&!xong)mo('ngua')};return p}
 function chen(input,e){const a=input.selectionStart??input.value.length,b=input.selectionEnd??a;if(input.maxLength>0&&input.value.length+e.length>input.maxLength)return;input.value=input.value.slice(0,a)+e+input.value.slice(b);input.setSelectionRange(a+e.length,a+e.length);input.dispatchEvent(new Event('input',{bubbles:true}))}
 function hangCamXuc(chon,dang,t){const h=N('div','tt-hang');C.emojis.forEach(e=>{const b=N('button','',e);b.type='button';b.setAttribute('aria-label',t(VI[e],EN[e]));b.setAttribute('aria-pressed',String(e===dang));b.onclick=()=>chon(e===dang?'':e);h.append(b)});return h}
 const goTin=fn=>{let luc=0;return()=>{if(Date.now()-luc>4000){luc=Date.now();fn()}}};

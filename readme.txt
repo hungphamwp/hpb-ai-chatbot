@@ -4,7 +4,7 @@ Tags: chatbot, ai, live chat, telegram, lead
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 3.7.0
+Stable tag: 3.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Plugin tự đủ, không cần cài thêm plugin phụ. Bạn dùng khoá API c
 * **Học từ câu hỏi hụt.** Tab "Câu hỏi hụt" liệt kê các câu khách bấm "Chưa đúng", các câu rơi vào kịch bản dự phòng và các câu phải chuyển chuyên viên. Nhập câu trả lời đúng, bấm "Thêm vào kho kiến thức" để tạo mục kiến thức chờ duyệt.
 * **Kịch bản dự phòng.** Khi nhà cung cấp AI lỗi, hết gói hoặc hết hạn mức, ô chat vẫn trả lời bằng danh sách luật "từ khoá → câu trả lời" do bạn soạn. Câu không khớp luật nào thì tự chuyển cho nhân viên.
 * **Telegram 2 chiều.** Tin khách báo về Telegram; gõ trả lời trên Telegram là hiện trong khung chat của khách. Có nút trả lời nhanh, trả về AI, kết thúc chat.
-* **Chat như Zalo, Messenger.** Khách và nhân viên thả cảm xúc, gửi 12 sticker có sẵn và biểu cảm, trả lời đúng 1 tin (điện thoại thì vuốt sang phải), thu hồi tin, thấy "Đã xem" và "đang soạn tin". Cảm xúc khớp 2 chiều với Telegram.
+* **Chat như Zalo, Messenger.** Khách và nhân viên thả cảm xúc, gửi 24 sticker có sẵn và biểu cảm, trả lời đúng 1 tin (điện thoại thì vuốt sang phải), thu hồi tin, thấy "Đã xem" và "đang soạn tin". Cảm xúc khớp 2 chiều với Telegram.
 * **Đẩy khách vào CRM.** Có sẵn Bitrix24, HubSpot và Getfly: chọn CRM, dán khoá, bấm "Lưu và gửi thử". Khách để lại số hoặc email là có trong CRM kèm nhu cầu và trang đang xem.
 * **Đẩy khách ra ngoài.** Khi khách để lại tên và số, plugin gửi POST JSON có chữ ký HMAC tới URL webhook của bạn. Có sẵn đoạn mã Google Apps Script để ghi mỗi khách thành 1 dòng trong Google Sheet.
 * **Hộp thư đội ngũ.** Nhân viên tiếp nhận, trả lời, phân công, kết thúc hội thoại ngay trong WordPress.
@@ -46,7 +46,7 @@ Hãy ghi rõ các dịch vụ này trong trang chính sách riêng tư của web
 
 == Installation ==
 
-1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.7.0.zip`, bấm Cài đặt rồi Kích hoạt.
+1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.7.1.zip`, bấm Cài đặt rồi Kích hoạt.
 2. Vào Trợ lý AI > Cài đặt > Kết nối AI: chọn nhà cung cấp, nhập model và API key của bạn.
 3. Ở mục "Mẫu theo ngành", chọn ngành, bấm "Áp dụng mẫu". Nhập tên doanh nghiệp, điện thoại, Zalo, địa chỉ, giờ làm việc rồi bấm "Lưu tất cả cài đặt".
 4. Vào tab Kiến thức, bấm "Quét website", mở từng nguồn để xem và duyệt. Thêm bảng giá, chính sách bằng "Thêm nguồn".
@@ -100,8 +100,11 @@ Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa 
 
 == Changelog ==
 
+= 3.7.1 =
+* Sticker vẽ lại: 2 bộ Ngựa con và Mèo con, 24 mẫu, có chuyển động khi gửi.
+
 = 3.7.0 =
-* Mới: thả cảm xúc, 12 sticker và bảng biểu cảm, cho cả khách và nhân viên.
+* Mới: thả cảm xúc, 24 sticker và bảng biểu cảm, cho cả khách và nhân viên.
 * Mới: khách trả lời đúng 1 tin bất kỳ, AI hiểu khách đang nói tới tin nào.
 * Mới: khách thu hồi tin trong 24 giờ, thấy "Đã xem" và "đang soạn tin" khi nhân viên vào chat.
 * Mới: thả cảm xúc hoặc gửi sticker trên Telegram thì khách thấy ngay trong ô chat.

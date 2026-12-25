@@ -14,7 +14,7 @@
 
 - **Tự chọn AI:** Gemini, Claude, OpenAI hoặc API tương thích OpenAI (như DeepSeek), dùng khoá của chính bạn, có ô cho AI dự phòng.
 - **Telegram 2 chiều:** khách nhắn trên web, bạn trả lời ngay trong Telegram. Mỗi khách 1 khung riêng, có trích dẫn, gửi ảnh, thu hồi tin.
-- **Chat như Zalo, Messenger:** thả cảm xúc, 12 sticker, trả lời đúng 1 tin, thu hồi, "Đã xem", "đang soạn tin".
+- **Chat như Zalo, Messenger:** thả cảm xúc, 24 sticker, trả lời đúng 1 tin, thu hồi, "Đã xem", "đang soạn tin".
 - **Hộp thư trong WordPress:** danh sách khách bên trái, khung chat bên phải.
 - **Dự phòng khi AI lỗi:** AI chính, AI dự phòng, kịch bản theo từ khoá, cuối cùng chuyển cho người thật.
 - **Mẫu cho 7 nhóm ngành:** spa, nhà hàng, bất động sản, phòng khám, shop online, giáo dục và dịch vụ khác.

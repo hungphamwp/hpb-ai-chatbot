@@ -8,16 +8,19 @@ if (!defined('ABSPATH')) exit;
 function hpb_ai_tt_emojis() { return array('❤️', '👍', '😆', '😮', '😢', '😡'); }
 /** mã => [tên, câu AI đáp khi chưa có nhân viên vào ('' = chỉ thả tim)] */
 function hpb_ai_tt_stickers() {
-    return array(
+    $a = array(
         'chao' => array('Xin chào', 'Dạ em chào anh/chị ạ. Anh/chị cần em hỗ trợ gì không ạ?'), 'camon' => array('Cảm ơn', ''), 'yeu' => array('Yêu quá', ''), 'ok' => array('OK luôn', ''),
         'haha' => array('Ha ha ha', ''), 'gia' => array('Giá sao ạ?', 'Dạ anh/chị đang quan tâm sản phẩm hay dịch vụ nào để em báo giá đúng ạ?'), 'chot' => array('Chốt đơn!', 'Dạ em cảm ơn anh/chị. Anh/chị cho em xin tên, số điện thoại và món muốn chốt, nhân viên sẽ xác nhận lại ạ.'),
         'wow' => array('Wow!', ''), 'doi' => array('Đợi xíu nhé', ''), 'buon' => array('Hu hu', 'Dạ có điều gì chưa ổn anh/chị nói em nghe với ạ, hoặc bấm "Gặp chuyên viên" để nhân viên hỗ trợ ngay.'),
-        'noel' => array('Giáng sinh vui vẻ', 'Dạ em chúc anh/chị Giáng sinh an lành, nhiều niềm vui ạ!'), 'tambiet' => array('Hẹn gặp lại', 'Dạ em chào anh/chị, cần gì thêm anh/chị cứ nhắn em nhé!'),
+        'noel' => array('Noel vui vẻ', 'Dạ em chúc anh/chị Giáng sinh an lành, nhiều niềm vui ạ!'), 'tambiet' => array('Hẹn gặp lại', 'Dạ em chào anh/chị, cần gì thêm anh/chị cứ nhắn em nhé!'),
     );
+    // bộ mèo con: cùng ý, cùng câu đáp, khác chữ
+    foreach (array('chao' => 'Hế lô', 'camon' => 'Cảm ơn nha', 'yeu' => 'Moa moa', 'ok' => 'Được luôn', 'haha' => 'Cười xỉu', 'gia' => 'Bao nhiêu ạ?', 'chot' => 'Mua ngay!', 'wow' => 'Xịn quá!', 'doi' => 'Chờ chút nha', 'buon' => 'Buồn quá', 'noel' => 'Noel an lành', 'tambiet' => 'Bai bai') as $id => $ten) $a['meo-' . $id] = array($ten, $a[$id][1]);
+    return $a;
 }
 function hpb_ai_tt_config() {
     $list = array();
-    foreach (hpb_ai_tt_stickers() as $id => $x) $list[] = array('id' => $id, 'name' => $x[0]);
+    foreach (hpb_ai_tt_stickers() as $id => $x) $list[] = array('id' => $id, 'name' => $x[0], 'bo' => strpos($id, 'meo-') === 0 ? 'meo' : 'ngua');
     return array('emojis' => hpb_ai_tt_emojis(), 'stickers' => $list, 'base' => HPB_AI_CHATBOT_URL . 'assets/sticker/', 'v' => (string) @filemtime(HPB_AI_CHATBOT_PATH . 'assets/tuong-tac.js'));
 }
 

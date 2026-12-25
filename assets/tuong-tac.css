@@ -4,18 +4,30 @@
 .tt-tab{display:flex;gap:4px;padding:8px 12px 4px}
 html body .tt-bang .tt-tab button,html body #hpb-ai-chat .tt-bang .tt-tab button{min-height:34px;margin:0;padding:0 14px;border:0;border-radius:17px;background:none;box-shadow:none;color:#5b6488;font:600 13.5px/1 inherit;font-family:inherit;text-transform:none;letter-spacing:0;cursor:pointer}
 html body .tt-bang .tt-tab button[aria-pressed=true],html body #hpb-ai-chat .tt-bang .tt-tab button[aria-pressed=true]{background:#eaeefe;color:#2442bd}
-.tt-o{display:grid;gap:4px;max-height:212px;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 10px}
-.tt-o.tt-st{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}.tt-o.tt-em{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+.tt-o{display:grid;gap:4px;max-height:236px;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px 10px}
+.tt-o.tt-st{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}.tt-o.tt-em{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
 html body .tt-bang .tt-o button,html body #hpb-ai-chat .tt-bang .tt-o button{display:grid;place-items:center;min-width:0;min-height:42px;margin:0;padding:2px;border:0;border-radius:12px;background:none;box-shadow:none;font-size:25px;line-height:1.2;cursor:pointer;transition:background .15s,transform .15s}
 html body .tt-bang .tt-o button:hover,html body #hpb-ai-chat .tt-bang .tt-o button:hover{background:#f0f3fd;transform:scale(1.06)}
-.tt-o img{display:block;width:100%;max-width:92px;height:auto}
-html body img.tt-sticker{display:block;width:132px;max-width:100%;height:auto;margin:0;border-radius:0;-webkit-user-drag:none}
+.tt-o img{display:block;width:100%;max-width:104px;height:auto}
+html body img.tt-sticker{display:block;width:150px;max-width:100%;height:auto;margin:0;border-radius:0;-webkit-user-drag:none}
+/* sticker tự nhún khi vừa gửi và khi rê chuột */
+.tt-sticker{transform-origin:50% 88%;animation:ttNhun .75s cubic-bezier(.3,1.5,.5,1) 2 both}
+.tt-sticker:is([data-d=chao],[data-d=tambiet],[data-d=ok]){animation:ttLac .8s ease-in-out 3 both}
+.tt-sticker:is([data-d=haha],[data-d=buon]){animation:ttRung .28s linear 8 both}
+.tt-sticker:is([data-d=yeu],[data-d=camon]){animation:ttDap .7s ease-in-out 3 both}
+.hc-tinh .tt-sticker,.hz-m .tt-sticker,.tt-o .tt-sticker{animation-iteration-count:0}
+.tt-o button:hover .tt-sticker,.hc-tinh .tt-sticker:hover,.hz-m .tt-sticker:hover{animation-iteration-count:2}
+@keyframes ttNhun{0%{transform:scale(.9,1.06)}35%{transform:translateY(-9px) scale(.98,1.04)}70%{transform:scale(1.05,.94)}100%{transform:none}}
+@keyframes ttLac{0%,100%{transform:none}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes ttRung{0%,100%{transform:none}25%{transform:translateX(-2px) rotate(-1.5deg)}75%{transform:translateX(2px) rotate(1.5deg)}}
+@keyframes ttDap{0%,100%{transform:none}40%{transform:scale(1.07)}}
 /* cảm xúc dưới bong bóng */
 html body .tt-pill,html body #hpb-ai-chat .tt-pill{position:absolute;right:6px;bottom:-13px;z-index:1;display:inline-flex;align-items:center;gap:3px;min-height:24px;margin:0;padding:0 7px;border:1px solid #e3e7f6;border-radius:13px;background:#fff;box-shadow:0 2px 6px rgba(19,26,79,.16);color:#3f486d;font-size:14px;line-height:1;cursor:pointer}
 html body .tt-pill span{font-size:12px;font-weight:600}
 .tt-hang{display:flex;gap:2px;padding:5px;border-radius:26px;background:#fff}
 html body .tt-hang button,html body #hpb-ai-chat .tt-hang button{display:grid;place-items:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;font-size:27px;line-height:1;cursor:pointer;transition:transform .16s}
 html body .tt-hang button:hover{transform:scale(1.22) translateY(-3px)}html body .tt-hang button[aria-pressed=true],html body #hpb-ai-chat .tt-hang button[aria-pressed=true]{background:#e3e9ff}
+html body #hpb-ai-chat .tt-st .tt-pill,html body .co-st .tt-pill{bottom:-20px}html body #hpb-ai-chat .tt-st.user .tt-pill{right:auto;left:6px}
 /* ô chat của khách */
 html body #hpb-ai-chat.hc-tt .hc-message-actions{display:none!important}
 html body #hpb-ai-chat.hc-tt .hc-bubble{position:relative}
@@ -51,4 +63,4 @@ html body #hpb-ai-chat .tt-xem{margin-top:2px;padding:0 4px;text-align:right;fon
 /* hộp thư nhân viên */
 .hz-b{position:relative}.hz-m:has(.tt-co){margin-bottom:18px}.hz-m.co-st .hz-b{background:none!important;box-shadow:none;padding:0}
 .hz-xem{margin:3px 4px 0;text-align:right;font-size:11.5px;color:#5d6682}.hz-nut{position:relative}.hz-nut .tt-noi{position:absolute;bottom:36px;left:0;z-index:5;box-shadow:0 10px 34px rgba(26,33,64,.28)}
-@media(prefers-reduced-motion:reduce){.tt-bay,.tt-lop,.tt-go i,.hz-go i{animation:none}}
+@media(prefers-reduced-motion:reduce){.tt-sticker,.tt-bay,.tt-lop,.tt-go i,.hz-go i{animation:none}}
