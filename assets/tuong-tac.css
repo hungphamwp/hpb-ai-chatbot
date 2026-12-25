@@ -28,6 +28,19 @@ html body .tt-pill span{font-size:12px;font-weight:600}
 html body .tt-hang button,html body #hpb-ai-chat .tt-hang button{display:grid;place-items:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;font-size:27px;line-height:1;cursor:pointer;transition:transform .16s}
 html body .tt-hang button:hover{transform:scale(1.22) translateY(-3px)}html body .tt-hang button[aria-pressed=true],html body #hpb-ai-chat .tt-hang button[aria-pressed=true]{background:#e3e9ff}
 html body #hpb-ai-chat .tt-st .tt-pill,html body .co-st .tt-pill{bottom:-20px}html body #hpb-ai-chat .tt-st.user .tt-pill{right:auto;left:6px}
+/* trích dẫn */
+.tt-qt{max-width:100%}
+.tt-ql{display:flex;align-items:center;gap:5px;margin:4px 6px 4px;font-size:12px;line-height:1.3;color:#6a7399}html body .tt-ql svg{width:14px!important;height:14px!important;flex:none}
+html body #hpb-ai-chat .tt-q{display:block;width:fit-content;max-width:88%;min-height:0;margin:0 0 -13px;padding:8px 14px 20px;border:0;border-radius:18px;background:#e9ebf1;box-shadow:none;color:#555e7d;font-size:13.5px;font-weight:400;line-height:1.4;text-align:left;text-transform:none;letter-spacing:0;cursor:pointer}
+html body #hpb-ai-chat .tt-q:hover{background:#e0e3ec;color:#3f486d}
+.tt-q span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.tt-qs{display:block;width:56px;height:56px}
+.hc-message.user .tt-ql{justify-content:flex-end}html body #hpb-ai-chat .hc-message.user .tt-q{margin-left:auto}
+html body #hpb-ai-chat .hc-window .tt-co-qt:not(.tt-st) .hc-bubble{z-index:1;box-shadow:0 0 0 2.5px #fff!important}
+html body #hpb-ai-chat .tt-st .tt-q{margin-bottom:2px;padding-bottom:8px}
+.tt-nhay{animation:ttNhay .9s ease .25s}@keyframes ttNhay{0%,100%{transform:none}30%{transform:scale(1.045)}60%{transform:scale(.99)}}
+html body #hpb-ai-chat .hc-replying{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 18px;border-top:1px solid #e3e7f6;background:#fff;color:#131a4f}html body #hpb-ai-chat .hc-replying[hidden]{display:none}
+.hc-replying>div{flex:1;min-width:0}.hc-replying b,.hc-replying span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45}.hc-replying b{font-size:13.5px;font-weight:600}.hc-replying span{font-size:13px;color:#6a7399}
+html body #hpb-ai-chat .hc-replying button{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#f0f2f5;color:#4b5474;font-size:20px;line-height:1;cursor:pointer}
 /* ô chat của khách */
 html body #hpb-ai-chat.hc-tt .hc-message-actions{display:none!important}
 html body #hpb-ai-chat.hc-tt .hc-bubble{position:relative}
@@ -36,7 +49,6 @@ html body #hpb-ai-chat.hc-tt .hc-message:not(:has(.hc-meta:not(:empty))):has(.tt
 html body #hpb-ai-chat.hc-tt .hc-tinh{animation:none!important}
 html body #hpb-ai-chat .hc-window .hc-message.tt-st .hc-bubble{padding:0!important;background:none!important;box-shadow:none!important}
 html body #hpb-ai-chat .hc-composer textarea{scrollbar-width:none}html body #hpb-ai-chat .hc-composer textarea::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body #hpb-ai-chat .hc-window .tt-st .hc-quote{margin-bottom:4px;padding:6px 10px;border-radius:12px;background:#f0f2f5;color:#3f486d}
 .tt-nut{position:absolute;top:-20px;right:4px;z-index:2;display:flex;padding:2px;border-radius:18px;background:#fff;box-shadow:0 3px 14px rgba(19,26,79,.22);opacity:0;pointer-events:none;transition:opacity .15s}
 .hc-message:hover>.hc-bubble .tt-nut,.tt-nut:focus-within{opacity:1;pointer-events:auto}
 html body #hpb-ai-chat .tt-nut button{display:grid;place-items:center;width:32px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:#4b5474;cursor:pointer}
@@ -61,6 +73,7 @@ html body #hpb-ai-chat .tt-xem{margin-top:2px;padding:0 4px;text-align:right;fon
 .tt-go .hc-bubble,.hz-go .hz-b{display:flex!important;gap:5px;align-items:center;min-height:36px}.tt-go i,.hz-go i{width:8px;height:8px;border-radius:50%;background:#8a93a8;animation:ttGo 1.2s ease-in-out infinite}.tt-go i:nth-child(2),.hz-go i:nth-child(2){animation-delay:.18s}.tt-go i:nth-child(3),.hz-go i:nth-child(3){animation-delay:.36s}
 @keyframes ttGo{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 /* hộp thư nhân viên */
-.hz-b{position:relative}.hz-m:has(.tt-co){margin-bottom:18px}.hz-m.co-st .hz-b{background:none!important;box-shadow:none;padding:0}
+html body .hz-trich.hz-trich{width:calc(100% + 10px);margin:0 -5px 7px;padding:7px 11px;border:0;border-radius:10px;background:#1a21400f}html body .hz-trich.hz-trich:hover{background:#1a21401c}html body .hz-dang.hz-dang{padding:8px 0;border:0;background:none}
+.hz-b{position:relative}.hz-m:has(.tt-co){margin-bottom:18px}.hz-m.co-st:has(.tt-co){margin-bottom:28px}.hz-m.co-st .hz-b{background:none!important;box-shadow:none;padding:0}
 .hz-xem{margin:3px 4px 0;text-align:right;font-size:11.5px;color:#5d6682}.hz-nut{position:relative}.hz-nut .tt-noi{position:absolute;bottom:36px;left:0;z-index:5;box-shadow:0 10px 34px rgba(26,33,64,.28)}
-@media(prefers-reduced-motion:reduce){.tt-sticker,.tt-bay,.tt-lop,.tt-go i,.hz-go i{animation:none}}
+@media(prefers-reduced-motion:reduce){.tt-nhay,.tt-sticker,.tt-bay,.tt-lop,.tt-go i,.hz-go i{animation:none}}

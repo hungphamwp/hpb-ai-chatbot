@@ -26,7 +26,7 @@ function welcome(){body.replaceChildren();const w=node('div','hc-welcome');w.app
 function format(n,text){const parts=String(text).split(/(https?:\/\/[^\s<>]+)/g);parts.forEach((part,i)=>{if(i%2){try{const url=new URL(part);const a=node('a','',url.hostname+ (url.pathname==='/'?'':t(' · Xem trang',' · View page')));a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';n.append(a)}catch(e){n.append(document.createTextNode(part))}}else n.append(document.createTextNode(part));});}
 const agentName=()=>cfg.agent||t('Chuyên viên','Agent'),images={};let replyTo=null,tt=null;
 const replyBar=node('div','hc-replying');replyBar.hidden=true;$('hpb-chat-form').before(replyBar);
-function setReply(m){replyTo=m;replyBar.hidden=!m;replyBar.replaceChildren();if(m){const x=button('×',()=>setReply(null));x.setAttribute('aria-label',t('Bỏ trả lời','Cancel reply'));replyBar.append(node('span','',t('Trả lời: ','Reply: ')+(m.attachment_id?'📷 ':'')+m.content.slice(0,120)),x);input.focus()}}
+function setReply(m){replyTo=m;replyBar.hidden=!m;replyBar.replaceChildren();if(m){const x=button('×',()=>setReply(null));x.setAttribute('aria-label',t('Bỏ trả lời','Cancel reply'));const g=node('div');g.append(node('b','',m.role==='user'?t('Đang trả lời tin của bạn','Replying to yourself'):t('Đang trả lời ','Replying to ')+(m.role==='agent'?agentName():t('trợ lý AI','AI assistant'))),node('span','',(m.attachment_id?t('Ảnh','Photo')+' ':'')+m.content.replace(/^\[Sticker\] /,'Sticker ').slice(0,120)));replyBar.append(g,x);input.focus()}}
 function renderMessage(m){
 const row=node('div','hc-message '+m.role);if(m.id)row.dataset.id=m.id;
 if(m.role==='system'){row.textContent=m.content;body.append(row);return row;}

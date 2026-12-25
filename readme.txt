@@ -4,7 +4,7 @@ Tags: chatbot, ai, live chat, telegram, lead
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 3.7.1
+Stable tag: 3.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Hãy ghi rõ các dịch vụ này trong trang chính sách riêng tư của web
 
 == Installation ==
 
-1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.7.1.zip`, bấm Cài đặt rồi Kích hoạt.
+1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.7.2.zip`, bấm Cài đặt rồi Kích hoạt.
 2. Vào Trợ lý AI > Cài đặt > Kết nối AI: chọn nhà cung cấp, nhập model và API key của bạn.
 3. Ở mục "Mẫu theo ngành", chọn ngành, bấm "Áp dụng mẫu". Nhập tên doanh nghiệp, điện thoại, Zalo, địa chỉ, giờ làm việc rồi bấm "Lưu tất cả cài đặt".
 4. Vào tab Kiến thức, bấm "Quét website", mở từng nguồn để xem và duyệt. Thêm bảng giá, chính sách bằng "Thêm nguồn".
@@ -99,6 +99,9 @@ Vào Trợ lý AI > Cài đặt > "Vị trí nút chat". Nếu website có bộ 
 Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa dữ liệu khi gỡ cài đặt plugin" trước khi gỡ.
 
 == Changelog ==
+
+= 3.7.2 =
+* Tin trả lời hiện kiểu Messenger, bấm vào tin trích dẫn để về tin gốc.
 
 = 3.7.1 =
 * Sticker vẽ lại: 2 bộ Ngựa con và Mèo con, 24 mẫu, có chuyển động khi gửi.

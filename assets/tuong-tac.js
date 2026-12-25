@@ -49,7 +49,17 @@ window.hpbAiTT=function(x){
   const w=win.getBoundingClientRect(),r=b.getBoundingClientRect(),cao=h.offsetHeight,rong=h.offsetWidth;let y=r.bottom-w.top+8;if(y+cao>w.height-12){y=r.top-w.top-cao-8;if(y<12)y=Math.min(r.bottom-w.top,w.height-90)-cao-24}
   h.style.top=Math.max(12,Math.min(y,w.height-cao-12))+'px';h.style.left=Math.max(10,Math.min((m.role==='user'?r.right-rong:r.left)-w.left,w.width-rong-10))+'px';h.tabIndex=-1;h.focus({preventScroll:true})}
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu){dong();e.stopImmediatePropagation()}else if(!khay.hidden){khay.hidden=true;e.stopImmediatePropagation()}},true);
+ /* tin được trả lời: bong bóng nhạt nằm lấp sau tin mới, bấm để về tin gốc */
+ function trich(row,b,m){
+  const q=m.quote;b.querySelector('.hc-quote')?.remove();if(!q)return;
+  const h=N('div','tt-qt'),l=N('div','tt-ql'),k=N('button','tt-q');l.innerHTML=ve(I.tra);
+  l.append(m.role==='user'?(q.role==='user'?t('Bạn trả lời tin của mình','You replied to yourself'):t('Bạn đã trả lời','You replied')):(q.role==='user'?t('Đã trả lời bạn','Replied to you'):t('Nhắc lại tin trước','Following up')));
+  k.type='button';k.title=t('Xem tin gốc','Go to message');const s=/^\[Sticker\] (.+)$/.exec(q.text||''),st=s&&C.stickers.find(z=>z.name===s[1]);
+  if(st){const i=anh(st.id);i.className='tt-qs';i.width=i.height=56;k.append(i)}else k.append(N('span','',(q.image&&!q.text?t('Ảnh','Photo'):q.text)));
+  k.onclick=()=>{const g=q.id&&body.querySelector('[data-id="'+q.id+'"]');if(!g)return;g.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const z=g.querySelector('.hc-bubble');z.classList.remove('tt-nhay');void z.offsetWidth;z.classList.add('tt-nhay')};
+  h.append(l,k);b.before(h);row.classList.add('tt-co-qt')}
  function deco(row,b,m){
+  trich(row,b,m);
   if(m.sticker){[...b.childNodes].forEach(n=>{if(!(n.nodeType===1&&n.classList.contains('hc-quote')))n.remove()});const i=anh(m.sticker);i.onload=()=>{if(body.scrollHeight-body.scrollTop-body.clientHeight<200)x.scroll()};b.append(i);row.classList.add('tt-st')}
   if(!m.id||m.state==='recalled'||m.role==='system')return;
   tin.set(row,m);noiPill(b,m);

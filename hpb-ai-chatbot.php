@@ -2,7 +2,7 @@
 /**
  * Plugin Name: HPB AI Chatbot
  * Description: Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, hộp thư đội ngũ, Telegram 2 chiều, đẩy khách vào CRM và Google Sheet.
- * Version: 3.7.1
+ * Version: 3.7.2
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: HPB Media
@@ -13,7 +13,7 @@
  * Update URI: https://hmarketing.vn/plugin-wordpress/
  */
 if (!defined('ABSPATH')) exit;
-define('HPB_AI_CHATBOT_VERSION', '3.7.1');
+define('HPB_AI_CHATBOT_VERSION', '3.7.2');
 define('HPB_AI_CHATBOT_FILE', __FILE__);
 define('HPB_AI_CHATBOT_PATH', plugin_dir_path(__FILE__));
 define('HPB_AI_CHATBOT_URL', plugin_dir_url(__FILE__));
