@@ -22,6 +22,8 @@ function hpb_ai_get_settings() {
         'fallback_enabled'=>1,'fallback_rules'=>null,'fallback_default_reply'=>'',
         'telegram_token'=>'','telegram_chat_id'=>'','telegram_secret'=>'',
         'lead_webhook_url'=>'','lead_webhook_secret'=>'',
+        // 3.6.0: đẩy khách vào CRM. crm_key là khoá API, riêng Bitrix24 là URL webhook đến.
+        'crm_type'=>'','crm_domain'=>'','crm_key'=>'',
     );
     $saved=get_option('hpb_ai_settings',array());return wp_parse_args(is_array($saved)?$saved:array(),$defaults);
 }

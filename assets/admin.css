@@ -7,3 +7,5 @@
 
 .ha-vt-card{grid-column:1/-1}
 @media(max-width:600px){.ha-vt-view{zoom:.8}.ha-vt-form{flex-basis:100%}.ha-vt-box{grid-template-columns:1fr 1fr}.ha-vt-box>:nth-child(2){grid-column:1/-1}}
+.ha [hidden]{display:none!important}
+.ha .ha-crm>*+*{margin-top:14px}.ha .ha-crm .ha-field{max-width:640px;margin-bottom:0}

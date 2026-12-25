@@ -18,6 +18,7 @@
 - **Dự phòng khi AI lỗi:** AI chính, AI dự phòng, kịch bản theo từ khoá, cuối cùng chuyển cho người thật.
 - **Mẫu cho 7 nhóm ngành:** spa, nhà hàng, bất động sản, phòng khám, shop online, giáo dục và dịch vụ khác.
 - **Kho kiến thức phải duyệt:** bài viết, trang, PDF, TXT, URL. AI chỉ dùng nguồn bạn đã duyệt.
+- **Đẩy khách vào CRM:** Bitrix24, HubSpot, Getfly; CRM khác nối qua webhook, Make hoặc n8n.
 - **Đẩy khách sang Google Sheet** qua webhook có chữ ký HMAC, kèm mã Apps Script mẫu.
 - **Kiểm soát chi phí:** hạn mức theo giờ, ngày, tháng và ngân sách tháng.
 - **Chỉnh giao diện:** màu, ảnh đại diện, lời chào, vị trí nút chat riêng cho máy tính và điện thoại.
@@ -40,7 +41,7 @@ Từ bản 3.4.0, WordPress tự báo khi có bản mới trong trang Plugin. Pl
 
 ## Dữ liệu và quyền riêng tư
 
-Hội thoại lưu trong cơ sở dữ liệu WordPress của bạn. Plugin chỉ gửi dữ liệu tới các dịch vụ bạn tự cấu hình: nhà cung cấp AI, Telegram, Zalo OA, webhook. Chi tiết trong [readme.txt](readme.txt).
+Hội thoại lưu trong cơ sở dữ liệu WordPress của bạn. Plugin chỉ gửi dữ liệu tới các dịch vụ bạn tự cấu hình: nhà cung cấp AI, Telegram, Zalo OA, CRM, webhook. Chi tiết trong [readme.txt](readme.txt).
 
 Không đăng khoá API, token bot hay dữ liệu khách khi mở issue.
 
@@ -52,6 +53,7 @@ Không đăng khoá API, token bot hay dữ liệu khách khi mở issue.
 | `includes/providers.php` | Gọi các nhà cung cấp AI |
 | `includes/fallback.php` | Kịch bản dự phòng |
 | `includes/kb.php`, `knowledge.php` | Kho kiến thức |
+| `includes/crm.php` | Đẩy khách vào CRM |
 | `includes/telegram.php` | Telegram 2 chiều |
 | `includes/inbox.php` | Hộp thư trả lời khách |
 | `includes/industries.php` | Mẫu theo ngành |

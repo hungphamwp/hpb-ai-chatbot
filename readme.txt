@@ -4,11 +4,11 @@ Tags: chatbot, ai, live chat, telegram, lead
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 3.5.1
+Stable tag: 3.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, Telegram 2 chiều, đẩy khách ra Google Sheet.
+Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, Telegram 2 chiều, đẩy khách vào CRM và Google Sheet.
 
 == Description ==
 
@@ -23,6 +23,7 @@ Plugin tự đủ, không cần cài thêm plugin phụ. Bạn dùng khoá API c
 * **Học từ câu hỏi hụt.** Tab "Câu hỏi hụt" liệt kê các câu khách bấm "Chưa đúng", các câu rơi vào kịch bản dự phòng và các câu phải chuyển chuyên viên. Nhập câu trả lời đúng, bấm "Thêm vào kho kiến thức" để tạo mục kiến thức chờ duyệt.
 * **Kịch bản dự phòng.** Khi nhà cung cấp AI lỗi, hết gói hoặc hết hạn mức, ô chat vẫn trả lời bằng danh sách luật "từ khoá → câu trả lời" do bạn soạn. Câu không khớp luật nào thì tự chuyển cho nhân viên.
 * **Telegram 2 chiều.** Tin khách báo về Telegram; gõ trả lời trên Telegram là hiện trong khung chat của khách. Có nút trả lời nhanh, trả về AI, kết thúc chat.
+* **Đẩy khách vào CRM.** Có sẵn Bitrix24, HubSpot và Getfly: chọn CRM, dán khoá, bấm "Lưu và gửi thử". Khách để lại số hoặc email là có trong CRM kèm nhu cầu và trang đang xem.
 * **Đẩy khách ra ngoài.** Khi khách để lại tên và số, plugin gửi POST JSON có chữ ký HMAC tới URL webhook của bạn. Có sẵn đoạn mã Google Apps Script để ghi mỗi khách thành 1 dòng trong Google Sheet.
 * **Hộp thư đội ngũ.** Nhân viên tiếp nhận, trả lời, phân công, kết thúc hội thoại ngay trong WordPress.
 * **Giao diện kiểu Zalo/Messenger.** Bong bóng 2 phía, ảnh đại diện, 3 chấm đang trả lời; màu theo màu nhận diện của bạn. Có thể đổi về giao diện cổ điển.
@@ -35,6 +36,7 @@ Plugin chỉ gửi dữ liệu ra ngoài tới những dịch vụ bạn tự c�
 * Nhà cung cấp AI bạn chọn (Google Gemini, Anthropic Claude, OpenAI hoặc địa chỉ tương thích OpenAI): nội dung câu hỏi, ảnh khách đính kèm và các đoạn kiến thức liên quan.
 * Telegram Bot API (api.telegram.org), nếu bạn nhập bot token: nội dung tin khách và thông tin liên hệ khách để lại.
 * Zalo OA API (openapi.zalo.me), nếu bạn nhập Zalo OA token: thông báo có khách mới.
+* CRM bạn chọn (Bitrix24, HubSpot hoặc Getfly), nếu bạn nhập khoá: tên, số điện thoại, email, nhu cầu, tin nhắn gần nhất và trang khách đang xem.
 * URL webhook nhận khách do bạn nhập: thông tin khách để lại.
 
 Để biết có bản mới, plugin tải 1 file thông tin phiên bản công khai từ hmarketing.vn; không gửi kèm địa chỉ website hay dữ liệu khách.
@@ -43,7 +45,7 @@ Hãy ghi rõ các dịch vụ này trong trang chính sách riêng tư của web
 
 == Installation ==
 
-1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.5.1.zip`, bấm Cài đặt rồi Kích hoạt.
+1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.6.0.zip`, bấm Cài đặt rồi Kích hoạt.
 2. Vào Trợ lý AI > Cài đặt > Kết nối AI: chọn nhà cung cấp, nhập model và API key của bạn.
 3. Ở mục "Mẫu theo ngành", chọn ngành, bấm "Áp dụng mẫu". Nhập tên doanh nghiệp, điện thoại, Zalo, địa chỉ, giờ làm việc rồi bấm "Lưu tất cả cài đặt".
 4. Vào tab Kiến thức, bấm "Quét website", mở từng nguồn để xem và duyệt. Thêm bảng giá, chính sách bằng "Thêm nguồn".
@@ -71,6 +73,10 @@ Tạo bot với @BotFather, dán token vào mục Telegram, bấm "Kết nối T
 
 Trong mục "Đẩy khách ra ngoài", bấm "Chèn mã bí mật vào đoạn mã" rồi "Sao chép đoạn mã". Mở Google Sheet > Tiện ích mở rộng > Apps Script, dán đoạn mã, bấm Triển khai > Ứng dụng web (thực thi dưới dạng Tôi, quyền truy cập Bất kỳ ai). Dán URL kết thúc bằng `/exec` vào ô URL webhook, lưu, rồi bấm "Gửi thử".
 
+= Đẩy khách vào CRM thế nào? =
+
+Vào Cài đặt > "Đẩy khách vào CRM", chọn CRM rồi dán khoá: Bitrix24 dùng URL webhook đến có quyền CRM, HubSpot dùng Service key có quyền `crm.objects.contacts.write`, Getfly dùng tên miền và API Key. Bấm "Lưu và gửi thử", mở CRM xem có "Khách thử" chưa. CRM khác thì dùng URL webhook, nối thẳng hoặc qua Make, n8n. Gửi lỗi thì plugin tự thử lại tối đa 5 lần, xem ở tab Thông báo.
+
 = Webhook được ký thế nào? =
 
 Header `X-HPB-Signature` có dạng `sha256=` + HMAC-SHA256 của toàn bộ thân JSON. Trong JSON có thêm trường `signature` là HMAC-SHA256 của chuỗi `event_id|time|session_id|name|phone|email`, dùng cho nơi nhận không đọc được header như Google Apps Script.
@@ -92,6 +98,9 @@ Vào Trợ lý AI > Cài đặt > "Vị trí nút chat". Nếu website có bộ 
 Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa dữ liệu khi gỡ cài đặt plugin" trước khi gỡ.
 
 == Changelog ==
+
+= 3.6.0 =
+* Mới: đẩy khách vào CRM, có sẵn Bitrix24, HubSpot và Getfly, có nút "Lưu và gửi thử" và tự gửi lại khi lỗi.
 
 = 3.5.1 =
 * Bỏ các kênh Messenger, Zalo OA và Zalo cá nhân của bản 3.5.0. Các phần khác giữ như bản 3.4.1.

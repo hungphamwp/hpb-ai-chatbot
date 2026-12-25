@@ -3,6 +3,7 @@ if(!defined('ABSPATH'))exit;
 /**
  * Thông báo khi có khách để lại liên hệ (lead):
  *  - Webhook "đẩy khách ra ngoài": POST JSON tới URL HTTPS do chủ site nhập (Google Apps Script, Make, n8n, CRM...).
+ *  - CRM (Bitrix24, HubSpot, Getfly): xem crm.php.
  *  - Zalo OA (nếu đã cấu hình token + người nhận).
  * Việc gửi nằm trong hàng đợi (bảng ai_jobs): chạy ngay sau khi đã trả lời khách, lỗi thì WP-Cron tự thử lại tối đa 5 lần.
  * Không bao giờ ghi thông tin liên hệ của khách ra file trên web.
@@ -90,7 +91,7 @@ function hpb_ai_lead_webhook_send($payload) {
 }
 
 function hpb_ai_notify_lead($session,$lead=array(),$query='',$reply=''){
-    global $wpdb;$s=hpb_ai_get_settings();$channels=array();if(hpb_ai_lead_webhook_url())$channels[]='webhook';if($s['zalo_oa_token']&&$s['zalo_user_id'])$channels[]='zalo';
+    global $wpdb;$s=hpb_ai_get_settings();$channels=array();if(hpb_ai_lead_webhook_url())$channels[]='webhook';if(hpb_ai_crm_ready())$channels[]='crm';if($s['zalo_oa_token']&&$s['zalo_user_id'])$channels[]='zalo';
     foreach($channels as $channel){$wpdb->query($wpdb->prepare('INSERT IGNORE INTO '.hpb_ai_table('jobs')." (session_id,event_key,channel,state,available_at,created_at) VALUES (%d,%s,%s,'pending',%s,%s)",(int)$session['id'],'lead:'.$session['id'].':'.$channel,$channel,hpb_ai_now(),hpb_ai_now()));}
     hpb_ai_audit('lead_received',(int)$session['id']);
     // Gửi ngay sau khi đã trả kết quả cho khách; không chờ WP-Cron. Lỗi thì hàng đợi tự thử lại.
@@ -118,6 +119,8 @@ function hpb_ai_run_jobs(){
                 $code=is_wp_error($response)?0:(int)wp_remote_retrieve_response_code($response);$ok=$code>=200&&$code<300;
                 if($ok){$data=json_decode(wp_remote_retrieve_body($response),true);$ok=is_array($data)&&isset($data['error'])&&(int)$data['error']===0;}
                 $error=$ok?'':('delivery_http_'.$code);
+            }elseif($job['channel']==='crm'){
+                $sent=hpb_ai_crm_send(hpb_ai_lead_payload($session,$job['event_key']));$ok=$sent['ok'];$error=$sent['error'];
             }else{
                 $sent=hpb_ai_lead_webhook_send(hpb_ai_lead_payload($session,$job['event_key']));$ok=$sent['ok'];$error=$sent['error'];
             }
