@@ -52,7 +52,7 @@ function hpb_ai_chat($r){
             $wpdb->update($rt,array('state'=>'complete','result'=>wp_json_encode($data)),array('id'=>$reqid));return hpb_ai_response($data);
         }
         if(!hpb_ai_quota('site_day',(int)$settings['daily_site_limit'],DAY_IN_SECONDS)||!hpb_ai_quota('site_month',(int)$settings['monthly_site_limit'],30*DAY_IN_SECONDS)){if(hpb_ai_fallback_enabled())$hpbtd='site_quota';else{$wpdb->update($rt,array('state'=>'failed','error_code'=>'site_quota'),array('id'=>$reqid));return hpb_ai_error('site_quota','Trợ lý đã đạt hạn mức. Bạn có thể gửi yêu cầu cho chuyên viên.',429);}}
-        $hits=hpb_ai_retrieve($text.' '.implode(' ',array_slice($recent,-1)));$system=hpb_ai_chat_system_prompt($text,$s['language'],$hits);
+        $hits=hpb_ai_retrieve($text.' '.implode(' ',array_slice($recent,-1)));$system=hpb_ai_chat_system_prompt($text,$s['language'],$hits);$system=(string)apply_filters('hpb_ai_system_prompt',$system,$s);
         $messages=array();foreach(array_slice($history,-12) as $m){if($m['state']!=='complete'||!in_array($m['role'],array('user','assistant'),true)||$m['flag'])continue;$messages[]=array('role'=>$m['role'],'content'=>mb_substr($m['content'],0,3000));}
         // On retry the already-persisted user message must not be added to context twice.
         if($uid&&$old&&$messages&&end($messages)['role']==='user'&&end($messages)['content']===$text)array_pop($messages);

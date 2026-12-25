@@ -332,6 +332,7 @@ function hpb_ai_tg_webhook(WP_REST_Request $request) {
     if ($update_id && get_transient('hpb_ai_tg_u_' . $update_id)) return $ok;                 // Telegram gửi lại
     if ($update_id) set_transient('hpb_ai_tg_u_' . $update_id, 1, DAY_IN_SECONDS);
 
+    if (function_exists('hpb_ai_tt_tg_update') && hpb_ai_tt_tg_update($update, $cfg)) return $ok;
     if (!empty($update['callback_query']) && is_array($update['callback_query'])) return hpb_ai_tg_callback($update['callback_query'], $cfg, $ok);
     $edited = is_array($update['edited_message'] ?? null);
     $message = $edited ? $update['edited_message'] : ($update['message'] ?? null);
@@ -360,6 +361,7 @@ function hpb_ai_tg_webhook(WP_REST_Request $request) {
     $file = '';
     if (!empty($message['photo']) && is_array($message['photo'])) $file = (string) (end($message['photo'])['file_id'] ?? '');
     elseif (!empty($message['document']) && in_array($message['document']['mime_type'] ?? '', array('image/jpeg', 'image/png', 'image/webp'), true)) $file = (string) $message['document']['file_id'];
+    if ($file === '' && function_exists('hpb_ai_tt_tg_sticker')) $file = hpb_ai_tt_tg_sticker($message);
     if ($file === '' && $text === '') {
         if (array_intersect(array('document', 'voice', 'video', 'audio', 'sticker', 'animation', 'video_note', 'location', 'contact'), array_keys($message))) hpb_ai_tg_reply($chat, '⚠️ Chưa gửi cho khách: ô chat web chỉ nhận chữ và ảnh.', $message_id, $thread);
         return $ok;
@@ -556,7 +558,7 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
         }
         $me = hpb_ai_tg_api('getMe', array());
         if (!is_array($me) || empty($me['ok'])) return hpb_ai_error('telegram_auth', 'Telegram không nhận token này. Kiểm tra lại token từ @BotFather.' . (is_array($me) && !empty($me['description']) ? ' (' . sanitize_text_field((string) $me['description']) . ')' : ''));
-        $set = hpb_ai_tg_api('setWebhook', array('url' => $url, 'secret_token' => $s['telegram_secret'], 'allowed_updates' => wp_json_encode(array('message', 'edited_message', 'callback_query')), 'drop_pending_updates' => 'true'));
+        $set = hpb_ai_tg_api('setWebhook', array('url' => $url, 'secret_token' => $s['telegram_secret'], 'allowed_updates' => wp_json_encode(array('message', 'edited_message', 'callback_query', 'message_reaction')), 'drop_pending_updates' => 'true'));
         if (!is_array($set) || empty($set['ok'])) return hpb_ai_error('telegram_webhook', 'Chưa đăng ký được webhook.' . (is_array($set) && !empty($set['description']) ? ' (' . sanitize_text_field((string) $set['description']) . ')' : ' Máy chủ không kết nối được tới Telegram.'), 502);
         update_option('hpb_ai_tg_connected', time(), false);
         delete_transient('hpb_ai_tg_topics');

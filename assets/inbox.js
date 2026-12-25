@@ -52,7 +52,7 @@ box.addEventListener('pointerdown',()=>{try{ac=ac||new AudioContext();ac.resume(
 
 /* ---- khung chat ---- */
 function blank(){right.replaceChildren();const d=el('div','hz-blank');d.append(el('b','','Chọn 1 khách để trả lời'),el('span','','Enter để gửi, Shift + Enter để xuống dòng. Dán hoặc kéo ảnh vào khung chat là gửi được.'));right.append(d)}
-let msgs,input,head,chips,prev,sendB;
+let msgs,input,head,chips,prev,sendB;const tt=window.hpbAiTTAdmin?window.hpbAiTTAdmin({el,api,toast,cuon:()=>toEnd(),cur:()=>cur,kenh:()=>data?.session?.channel||'',reply:()=>{const q=quote;quote=null;drawPrev();return q},xong:async()=>{await poll();toEnd();load().catch(()=>{})}}):null;
 function linkify(node,text){String(text).split(/(https?:\/\/[^\s<>"']+)/g).forEach((x,i)=>{if(i%2){const tail=(x.match(/[.,;:!?)]+$/)||[''])[0],u=tail?x.slice(0,-tail.length):x,a=el('a','',u);a.href=u;a.target='_blank';a.rel='noopener noreferrer';node.append(a,tail)}else node.append(x)})}
 const atEnd=()=>msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<120,toEnd=()=>{msgs.scrollTop=msgs.scrollHeight};
 async function picture(id,holder){try{const a=await api('attachment?id='+id),stick=atEnd(),i=el('img');i.alt='Ảnh trong hội thoại';i.onload=()=>{if(stick)toEnd()};i.src=a.data;const l=el('a');l.href=a.data;l.download='anh-'+id+'.jpg';l.title='Bấm để tải ảnh';l.append(i);holder.replaceChildren(l)}catch(e){holder.textContent='Không tải được ảnh'}}
@@ -66,12 +66,12 @@ function add(m){
  if(m.role==='system'){msgs.append(el('div','hz-sys',m.content));lastRole='';return}
  const mine=m.role!=='user',row=el('div','hz-m '+(mine?'me ':'')+m.role+(lastRole===m.role?' tiep':''));lastRole=m.role;row.dataset.id=m.id;const xoa=m.state==='recalled';if(xoa)row.classList.add('thu');
  const b=el('div','hz-b');if(m.quote&&!xoa){const c=el('button','hz-trich');c.type='button';c.append(el('b','',ten(m.quote.role)),el('span','',tomTat(m.quote)));c.onclick=()=>toi(m.quote.id);b.append(c)}if(m.attachment_id){const h=el('div','hz-img','Đang tải ảnh…');b.append(h);picture(m.attachment_id,h)}
- if(!(m.attachment_id&&m.content==='Đã gửi 1 ảnh')){const p=el('p');linkify(p,m.content);b.append(p)}
+ if(tt&&m.sticker&&!xoa){b.append(tt.anh(m.sticker));row.classList.add('co-st')}else if(!(m.attachment_id&&m.content==='Đã gửi 1 ảnh')){const p=el('p');linkify(p,m.content);b.append(p)}
  if(m.sources?.length){const s=el('details');s.append(el('summary','','Nguồn AI dùng'));m.sources.forEach(x=>s.append(el('small','',x.title)));b.append(s)}
  b.append(el('time','',(m.role==='assistant'?'AI · ':'')+gio(d)+(m.state==='edited'?' · đã sửa':'')));row.append(b);
  if(!xoa){const nut=el('div','hz-nut'),tl=icon('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>','Trả lời tin này');tl.onclick=()=>trich(m);const sc=icon('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>','Sao chép');sc.onclick=()=>navigator.clipboard?.writeText(m.content).then(()=>toast('Đã sao chép'),()=>{});nut.append(tl,sc);
   if(m.role==='agent'){const th=icon('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>','Thu hồi với khách');const id=cur;th.onclick=()=>confirmDialog('Thu hồi tin này? Khách sẽ thấy dòng "Tin nhắn đã được thu hồi".',async()=>{await api('inbox-recall',{id,message_id:m.id});thuhoi(row);load().catch(()=>{})});nut.append(th)}
-  row.append(nut);b.ondblclick=()=>trich(m)}
+  row.append(nut);b.ondblclick=()=>trich(m);if(tt){tt.nut(nut,b,m);tt.pill(b,m.react);row.dataset.cx=m.react?m.react.user+'|'+m.react.agent:''}}
  msgs.append(row);
 }
 function put(list){list.forEach(m=>{if(m.id>lastId){add(m);lastId=m.id}});seen[cur]=Math.max(seen[cur]||0,lastId);kho.set('seen',Object.fromEntries(Object.entries(seen).slice(-400)))}
@@ -122,11 +122,11 @@ async function open(id){
  const pic=icon('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 5 4"/>','Gửi ảnh');pic.onclick=()=>file.click();
  sendB=icon('<path d="M4 11.500L20 4l-6.500 16-3-6.500z"/>','Gửi','hz-send');sendB.type='submit';
  input.oninput=grow;input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}else if(e.key==='Escape'&&quote){quote=null;drawPrev()}};input.onpaste=e=>{const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();choose(f)}};
- form.onsubmit=e=>{e.preventDefault();send()};form.append(file,pic,input,sendB);
- right.replaceChildren(head,msgs,chips,prev,form);drawHead();drawChips();put(d.messages);toEnd();grow();drawList();poll().catch(()=>{});if(matchMedia('(min-width:783px)').matches)input.focus();
+ form.onsubmit=e=>{e.preventDefault();send()};form.append(file,pic,input,sendB);const gan=()=>{if(tt)tt.khung(form,input)};
+ right.replaceChildren(head,msgs,chips,prev,form);gan();drawHead();drawChips();put(d.messages);toEnd();grow();drawList();poll().catch(()=>{});if(matchMedia('(min-width:783px)').matches)input.focus();
 }
 right.addEventListener('dragover',e=>{if(cur)e.preventDefault()});right.addEventListener('drop',e=>{if(cur){e.preventDefault();choose(e.dataTransfer.files[0])}});
-async function poll(){const id=cur;if(!id||!msgs)return;const d=await api(`inbox-new?id=${id}&after=${lastId}`);if(id!==cur)return;const stick=atEnd();if(d.messages.length){put(d.messages);if(stick)toEnd();if(document.hidden&&d.messages.some(m=>m.role==='user'))ting()}(d.changed||[]).forEach(m=>{const r=msgs.querySelector('[data-id="'+m.id+'"]');if(!r)return;if(m.state==='recalled'){if(!r.classList.contains('thu'))thuhoi(r)}else{const p=r.querySelector('.hz-b>p');if(p&&p.textContent!==m.content){p.replaceChildren();linkify(p,m.content)}}});if(d.mode!==mode||d.online!==online){online=d.online;mode=d.mode;data.session.mode=mode;drawHead()}}
+async function poll(){const id=cur;if(!id||!msgs)return;const d=await api(`inbox-new?id=${id}&after=${lastId}&seen=${document.hidden?0:1}`);if(id!==cur)return;const stick=atEnd();if(d.messages.length){put(d.messages);if(stick)toEnd();if(document.hidden&&d.messages.some(m=>m.role==='user'))ting()}(d.changed||[]).forEach(m=>{const r=msgs.querySelector('[data-id="'+m.id+'"]');if(!r)return;if(m.state==='recalled'){if(!r.classList.contains('thu'))thuhoi(r)}else{const p=r.querySelector('.hz-b>p');if(p&&p.textContent!==m.content){p.replaceChildren();linkify(p,m.content)}}});if(tt)tt.state(d.tt,msgs);if(d.mode!==mode||d.online!==online){online=d.online;mode=d.mode;data.session.mode=mode;drawHead()}}
 let n=0,run2=false;const timer=setInterval(async()=>{if(!alive()){clearInterval(timer);document.body.classList.remove('hz-on');return}if(run2||(document.hidden&&n++%3))return;run2=true;try{if(!busy)await poll();if(n++%2===0)await load()}catch(e){}finally{run2=false}},3000);
 blank();fit();
 return load().then(()=>{fit();if(openId)return open(openId);if(matchMedia('(min-width:783px)').matches&&rows.length){const s=rows.find(x=>x.mode==='waiting')||rows.find(unread)||rows[0];return open(s.id)}});

@@ -32,7 +32,8 @@ function hpb_ai_with_quotes($rows) {
     if ($ids) foreach ($wpdb->get_results('SELECT id,role,LEFT(content,140) AS content,attachment_id FROM ' . hpb_ai_table_messages() . ' WHERE id IN (' . implode(',', $ids) . ')', ARRAY_A) as $q)
         $quotes[(int) $q['id']] = array('id' => (int) $q['id'], 'role' => $q['role'], 'text' => trim(wp_strip_all_tags($q['content'])), 'image' => (int) $q['attachment_id'] > 0);
     foreach ($rows as &$r) { $r['quote'] = $quotes[(int) ($r['reply_to'] ?? 0)] ?? null; unset($r['reply_to']); }
-    return $rows;
+    unset($r);
+    return function_exists('hpb_ai_tt_rows') ? hpb_ai_tt_rows($rows) : $rows;
 }
 
 /** Thu hồi 1 tin của nhân viên: khách thấy dòng "đã được thu hồi", ảnh bị xoá hẳn. */
