@@ -8,6 +8,7 @@ const homNay=d=>d.toDateString()===new Date().toDateString();
 const ngay=d=>{const q=new Date();q.setDate(q.getDate()-1);return homNay(d)?'Hôm nay':d.toDateString()===q.toDateString()?'Hôm qua':d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})};
 const gon=d=>{const p=(Date.now()-d)/60000;return p<1?'Vừa xong':p<60?Math.floor(p)+' phút':homNay(d)?gio(d):d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})};
 const MODE={waiting:'Chờ tiếp nhận',human:'Bạn đang trả lời',ai:'AI đang trả lời',closed:'Đã kết thúc'};
+const KENH={fb:['Messenger','<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#0a7cff" d="M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13"/></svg>'],oa:['Zalo OA','<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#0068ff"/><g transform="translate(3 3) scale(.75)"><path fill="#fff" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></g></svg>']};
 const svg=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 
 window.hpbAiInbox=function(ctx,openId){
@@ -35,6 +36,7 @@ function drawList(){
   const t=el('span','hz-t'),a=el('b','',name(s)),l=s.last,pre=!l?'':l.role==='agent'?'Bạn: ':l.role==='assistant'?'AI: ':'';
   t.append(a,el('small','',l?pre+(l.image?'📷 ':'')+l.text:(s.first_query||'Chưa có tin nhắn')));
   const e=el('span','hz-e');e.append(el('time','',gon(luc(l?l.at:s.updated_at))));if(s.mode==='waiting')e.append(el('i','w','Chờ'));else if(unread(s))e.append(el('i','dot'));
+  if(KENH[s.channel]){const k=el('span','hz-k');k.innerHTML=KENH[s.channel][1];k.title=KENH[s.channel][0];av.append(k)}
   b.append(av,t,e);b.onclick=()=>open(s.id);list.append(b)});
  if(page*25<total){const m=el('button','hz-more','Xem thêm');m.type='button';m.onclick=()=>{page++;load(true)};list.append(m)}
  list.scrollTop=top;
@@ -79,7 +81,7 @@ function put(list){list.forEach(m=>{if(m.id>lastId){add(m);lastId=m.id}});seen[c
 function drawHead(){
  const s=data.session;head.replaceChildren();
  const back=icon('<path d="M15 18l-6-6 6-6"/>','Về danh sách','hz-ic hz-back');back.onclick=()=>{keep();cur=0;box.classList.remove('open');blank();drawList()};
- const who=el('div','hz-who');who.append(el('b','',name(s)));const sub=el('small');sub.append(el('i','m-'+mode,MODE[mode]||mode));sub.append(el('span',online?'hz-on1':'',online?'Đang online':'Đã rời trang'));
+ const who=el('div','hz-who');who.append(el('b','',name(s)));const sub=el('small');sub.append(el('i','m-'+mode,MODE[mode]||mode));sub.append(KENH[s.channel]?el('span','',KENH[s.channel][0]):el('span',online?'hz-on1':'',online?'Đang online':'Đã rời trang'));
  if(s.customer_phone){const a=el('a','',s.customer_phone);a.href='tel:'+s.customer_phone;const z=el('a','','Mở Zalo');z.href='https://zalo.me/'+s.customer_phone.replace(/\D/g,'').replace(/^84/,'0');z.target='_blank';z.rel='noopener';sub.append(a,z)}
  if(s.customer_email)sub.append(el('span','',s.customer_email));who.append(sub);
  const act=el('div','hz-act'),nut=(t,a,c='')=>{const b=el('button','hz-btn '+c,t);b.type='button';b.onclick=()=>run(a);return b};

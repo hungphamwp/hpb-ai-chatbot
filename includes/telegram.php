@@ -194,7 +194,7 @@ function hpb_ai_tg_to_visitor($sid, $text, $extra = array()) {
 
 function hpb_ai_tg_name($session) {
     $name = trim((string) ($session['customer_name'] ?? ''));
-    return $name !== '' ? $name : 'Khách #' . (int) ($session['id'] ?? 0);
+    return ($name !== '' ? $name : 'Khách #' . (int) ($session['id'] ?? 0)) . (function_exists('hpb_so_label') && hpb_so_label($session['channel'] ?? '') !== '' ? ' (' . hpb_so_label($session['channel']) . ')' : '');
 }
 
 function hpb_ai_tg_who($session) {

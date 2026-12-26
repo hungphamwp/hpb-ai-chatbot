@@ -46,6 +46,7 @@ function hpb_ai_message($sid,$role,$text,$extra=array()){
     global $wpdb;$wpdb->insert(hpb_ai_table_messages(),array_merge(array('session_id'=>(int)$sid,'role'=>$role,'content'=>$text,'created_at'=>hpb_ai_now()),$extra));$id=(int)$wpdb->insert_id;
     $wpdb->query($wpdb->prepare('UPDATE '.hpb_ai_table_sessions().' SET message_count=message_count+1, updated_at=%s WHERE id=%d',hpb_ai_now(),$sid));
     if($role==='user')$wpdb->query($wpdb->prepare('UPDATE '.hpb_ai_table_sessions()." SET first_query=%s WHERE id=%d AND (first_query IS NULL OR first_query='')",mb_substr($text,0,120),$sid));
+    do_action('hpb_ai_message_saved',$id,(int)$sid,$role,$text,$extra);
     return $id;
 }
 function hpb_ai_transcript($sid,$after=0){global $wpdb;$rows=$wpdb->get_results($wpdb->prepare('SELECT id,role,content,rating,flag,created_at,sources,state,attachment_id,reply_to FROM '.hpb_ai_table_messages().' WHERE session_id=%d AND id>%d ORDER BY id DESC LIMIT 100',(int)$sid,(int)$after),ARRAY_A);foreach($rows as &$r){$r['sources']=json_decode($r['sources']?:'[]',true)?:array();$r['id']=(int)$r['id'];$r['attachment_id']=(int)$r['attachment_id'];}unset($r);return hpb_ai_with_quotes(array_reverse($rows));}

@@ -4,11 +4,11 @@ Tags: chatbot, ai, live chat, telegram, lead
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 3.8.1
+Stable tag: 3.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, Telegram 2 chiều, đẩy khách vào CRM và Google Sheet.
+Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, Messenger, Zalo OA, Telegram và Zalo cá nhân 2 chiều.
 
 == Description ==
 
@@ -22,6 +22,7 @@ Plugin tự đủ, không cần cài thêm plugin phụ. Bạn dùng khoá API c
 * **Kiến thức có kiểm soát.** Quét trang, bài viết, thêm tài liệu TXT/Markdown/PDF hoặc URL. Nguồn mới ở trạng thái nháp, AI chỉ dùng bản đã duyệt và ghi nguồn [1], [2] trong câu trả lời.
 * **Học từ câu hỏi hụt.** Tab "Câu hỏi hụt" liệt kê các câu khách bấm "Chưa đúng", các câu rơi vào kịch bản dự phòng và các câu phải chuyển chuyên viên. Nhập câu trả lời đúng, bấm "Thêm vào kho kiến thức" để tạo mục kiến thức chờ duyệt.
 * **Kịch bản dự phòng.** Khi nhà cung cấp AI lỗi, hết gói hoặc hết hạn mức, ô chat vẫn trả lời bằng danh sách luật "từ khoá → câu trả lời" do bạn soạn. Câu không khớp luật nào thì tự chuyển cho nhân viên.
+* **Messenger và Zalo OA.** Khách nhắn fanpage hoặc Official Account, AI trả lời ngay tại đó và tin về chung 1 hộp thư với chat web. Bạn trả lời ở hộp thư, Telegram, Zalo hay ngay trong fanpage, OA đều được; bạn vào trả lời thì AI ngừng.
 * **Telegram 2 chiều.** Tin khách báo về Telegram; gõ trả lời trên Telegram là hiện trong khung chat của khách. Có nút trả lời nhanh, trả về AI, kết thúc chat.
 * **Chat như Zalo, Messenger.** Khách và nhân viên thả cảm xúc, gửi 24 sticker có sẵn và biểu cảm, trả lời đúng 1 tin (điện thoại thì vuốt sang phải), thu hồi tin, thấy "Đã xem" và "đang soạn tin". Cảm xúc khớp 2 chiều với Telegram.
 * **Đẩy khách vào CRM.** Có sẵn Bitrix24, HubSpot và Getfly: chọn CRM, dán khoá, bấm "Lưu và gửi thử". Khách để lại số hoặc email là có trong CRM kèm nhu cầu và trang đang xem.
@@ -36,7 +37,9 @@ Plugin chỉ gửi dữ liệu ra ngoài tới những dịch vụ bạn tự c�
 
 * Nhà cung cấp AI bạn chọn (Google Gemini, Anthropic Claude, OpenAI hoặc địa chỉ tương thích OpenAI): nội dung câu hỏi, ảnh khách đính kèm và các đoạn kiến thức liên quan.
 * Telegram Bot API (api.telegram.org), nếu bạn nhập bot token: nội dung tin khách và thông tin liên hệ khách để lại.
-* Zalo OA API (openapi.zalo.me), nếu bạn nhập Zalo OA token: thông báo có khách mới.
+* Zalo Bot API (bot-api.zaloplatforms.com), nếu bạn kết nối bot Zalo: nội dung khách nhắn, để báo về Zalo của bạn.
+* Facebook Graph API (graph.facebook.com), nếu bạn nối Messenger: câu trả lời gửi cho khách, mã khách để lấy tên hiển thị.
+* Zalo OA API (openapi.zalo.me, oauth.zaloapp.com), nếu bạn nối Zalo OA: câu trả lời gửi cho khách, mã khách để lấy tên hiển thị, thông báo có khách mới.
 * CRM bạn chọn (Bitrix24, HubSpot hoặc Getfly), nếu bạn nhập khoá: tên, số điện thoại, email, nhu cầu, tin nhắn gần nhất và trang khách đang xem.
 * URL webhook nhận khách do bạn nhập: thông tin khách để lại.
 
@@ -46,7 +49,7 @@ Hãy ghi rõ các dịch vụ này trong trang chính sách riêng tư của web
 
 == Installation ==
 
-1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.8.1.zip`, bấm Cài đặt rồi Kích hoạt.
+1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.9.0.zip`, bấm Cài đặt rồi Kích hoạt.
 2. Vào Trợ lý AI > Cài đặt > Kết nối AI: chọn nhà cung cấp, nhập model và API key của bạn.
 3. Ở mục "Mẫu theo ngành", chọn ngành, bấm "Áp dụng mẫu". Nhập tên doanh nghiệp, điện thoại, Zalo, địa chỉ, giờ làm việc rồi bấm "Lưu tất cả cài đặt".
 4. Vào tab Kiến thức, bấm "Quét website", mở từng nguồn để xem và duyệt. Thêm bảng giá, chính sách bằng "Thêm nguồn".
@@ -70,6 +73,14 @@ Mặc định là Google Gemini với model gemini-2.5-flash. Bạn có thể đ
 = Kết nối Telegram thế nào? =
 
 Vào Trợ lý AI > Telegram. Tạo bot với @BotFather, dán mã bot, bấm "Kết nối", rồi bấm "Mở bot trên Telegram" và bấm Start. Plugin tự nhận ra Chat ID. Dùng cho nhóm thì mở "Nhập Chat ID bằng tay". Website phải chạy HTTPS. Lệnh dùng trên Telegram: `/khach`, `/ai số`, `/dong số`, hoặc `#số nội dung` để nhắn đúng 1 khách.
+
+= Nối Messenger cần gì? =
+
+Vào Trợ lý AI > Kênh nhắn tin > Messenger, làm theo 4 bước. Bạn cần 1 ứng dụng trên Meta for Developers, mã truy cập trang và App Secret. Để khách bất kỳ nhắn được, Meta yêu cầu xác minh doanh nghiệp và duyệt quyền `pages_messaging`; trước lúc đó chỉ người có vai trò trong ứng dụng nhắn thử được.
+
+= Nối Zalo OA cần gì? =
+
+Vào Trợ lý AI > Kênh nhắn tin > Zalo OA, làm theo 4 bước. Bạn cần 1 ứng dụng trên Zalo for Developers đã liên kết OA, tên miền đã xác thực và gói OA có quyền dùng API.
 
 = Ghi khách vào Google Sheet thế nào? =
 
@@ -101,6 +112,10 @@ Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa 
 
 == Changelog ==
 
+= 3.9.0 =
+* Mới: nối Messenger, Zalo OA và Zalo cá nhân ngay trong bản miễn phí. Mở Trợ lý AI > Kênh nhắn tin.
+* Tạm tắt, bật lại hoặc gỡ từng kênh bằng 1 nút. Tắt kênh này không ảnh hưởng kênh khác.
+
 = 3.8.1 =
 * Mới: tạm tắt, bật lại hoặc gỡ Telegram ngay đầu tab Telegram. Tin khách vẫn vào Hộp thư khi tắt.
 
@@ -125,8 +140,12 @@ Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa 
 = 3.6.0 =
 * Mới: đẩy khách vào CRM, có sẵn Bitrix24, HubSpot và Getfly, có nút "Lưu và gửi thử" và tự gửi lại khi lỗi.
 
-= 3.5.1 =
-* Bỏ các kênh Messenger, Zalo OA và Zalo cá nhân của bản 3.5.0. Các phần khác giữ như bản 3.4.1.
+= 3.5.0 =
+* Thêm kênh Messenger: khách nhắn fanpage, AI trả lời ngay trong Messenger, tin về chung hộp thư.
+* Thêm kênh Zalo OA 2 chiều, tự làm mới mã truy cập.
+* Trang Kênh nhắn tin mới: xem và nối mọi kênh ở 1 chỗ.
+* Hộp thư hiện logo kênh khách đang nhắn.
+* Nhận tin khách về Zalo cá nhân và trả lời ngay trên Zalo, qua Zalo Bot chính thức. Cài ở Trợ lý AI > Kênh nhắn tin > Zalo cá nhân.
 
 = 3.4.1 =
 * Sửa: trên điện thoại và máy tính bảng, nút chat tự nâng lên trên thanh menu dính đáy của website, không còn đè lên menu.

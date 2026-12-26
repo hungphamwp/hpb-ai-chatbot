@@ -13,6 +13,8 @@
 ## Tính năng
 
 - **Tự chọn AI:** Gemini, Claude, OpenAI hoặc API tương thích OpenAI (như DeepSeek), dùng khoá của chính bạn, có ô cho AI dự phòng.
+- **Messenger và Zalo OA:** khách nhắn fanpage hoặc Official Account, AI trả lời ngay tại đó, tin về chung 1 hộp thư. Messenger cần ứng dụng Meta đã xác minh doanh nghiệp và được duyệt quyền `pages_messaging`; Zalo OA cần gói có quyền dùng API.
+- **Zalo cá nhân:** nhận tin khách và trả lời ngay trong Zalo của bạn, qua Zalo Bot chính thức.
 - **Telegram 2 chiều:** khách nhắn trên web, bạn trả lời ngay trong Telegram. Mỗi khách 1 khung riêng, có trích dẫn, gửi ảnh, thu hồi tin.
 - **Chat như Zalo, Messenger:** thả cảm xúc, 24 sticker, trả lời đúng 1 tin, thu hồi, "Đã xem", "đang soạn tin".
 - **Hộp thư trong WordPress:** danh sách khách bên trái, khung chat bên phải.
@@ -42,7 +44,7 @@ Từ bản 3.4.0, WordPress tự báo khi có bản mới trong trang Plugin. Pl
 
 ## Dữ liệu và quyền riêng tư
 
-Hội thoại lưu trong cơ sở dữ liệu WordPress của bạn. Plugin chỉ gửi dữ liệu tới các dịch vụ bạn tự cấu hình: nhà cung cấp AI, Telegram, Zalo OA, CRM, webhook. Chi tiết trong [readme.txt](readme.txt).
+Hội thoại lưu trong cơ sở dữ liệu WordPress của bạn. Plugin chỉ gửi dữ liệu tới các dịch vụ bạn tự cấu hình: nhà cung cấp AI, Telegram, Messenger, Zalo, CRM, webhook. Chi tiết trong [readme.txt](readme.txt).
 
 Không đăng khoá API, token bot hay dữ liệu khách khi mở issue.
 
@@ -56,6 +58,9 @@ Không đăng khoá API, token bot hay dữ liệu khách khi mở issue.
 | `includes/kb.php`, `knowledge.php` | Kho kiến thức |
 | `includes/crm.php` | Đẩy khách vào CRM |
 | `includes/telegram.php` | Telegram 2 chiều |
+| `includes/social.php` | Messenger và Zalo OA |
+| `includes/zalo-bot.php` | Zalo cá nhân |
+| `includes/channels.php` | Trang Kênh nhắn tin |
 | `includes/inbox.php` | Hộp thư trả lời khách |
 | `includes/tuong-tac.php` | Cảm xúc, sticker, thu hồi, đã xem, đang soạn tin |
 | `includes/industries.php` | Mẫu theo ngành |

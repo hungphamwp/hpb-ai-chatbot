@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: HPB AI Chatbot
- * Description: Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, hộp thư đội ngũ, Telegram 2 chiều, đẩy khách vào CRM và Google Sheet.
- * Version: 3.8.1
+ * Description: Ô chat AI cho website WordPress: trả lời theo kiến thức đã duyệt, mẫu theo ngành, kịch bản dự phòng khi AI lỗi, hộp thư đội ngũ, Messenger, Zalo OA, Telegram và Zalo cá nhân 2 chiều, đẩy khách vào CRM và Google Sheet.
+ * Version: 3.9.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: HPB Media
@@ -13,7 +13,7 @@
  * Update URI: https://hmarketing.vn/plugin-wordpress/
  */
 if (!defined('ABSPATH')) exit;
-define('HPB_AI_CHATBOT_VERSION', '3.8.1');
+define('HPB_AI_CHATBOT_VERSION', '3.9.0');
 define('HPB_AI_CHATBOT_FILE', __FILE__);
 define('HPB_AI_CHATBOT_PATH', plugin_dir_path(__FILE__));
 define('HPB_AI_CHATBOT_URL', plugin_dir_url(__FILE__));
@@ -21,6 +21,9 @@ foreach (array('settings','db','kb','commercial','guard','industries','telegram'
 require_once HPB_AI_CHATBOT_PATH.'includes/inbox.php';
 require_once HPB_AI_CHATBOT_PATH.'includes/tuong-tac.php';
 require_once HPB_AI_CHATBOT_PATH.'includes/admin.php';
+if (!function_exists('hpb_zb_cfg')) require_once HPB_AI_CHATBOT_PATH.'includes/zalo-bot.php';
+if (!function_exists('hpb_so_cfg')) require_once HPB_AI_CHATBOT_PATH.'includes/social.php';
+if (!function_exists('hpb_kn_page')) require_once HPB_AI_CHATBOT_PATH.'includes/channels.php';
 register_activation_hook(__FILE__, 'hpb_ai_v3_install');
 add_action('plugins_loaded', function () { if (get_option('hpb_ai_v3_schema') !== '3.0.0') hpb_ai_v3_install(); });
 add_action('init', function () { load_plugin_textdomain('hpb-ai-chatbot', false, dirname(plugin_basename(__FILE__)).'/languages'); });

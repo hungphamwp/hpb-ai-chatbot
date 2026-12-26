@@ -27,3 +27,8 @@
 @media(hover:none){.hz-nut{opacity:.75}.hz-nut .hz-ic:nth-child(2){display:none}}
 @media(max-width:1100px){.hz{grid-template-columns:280px minmax(0,1fr)}}
 @media(max-width:782px){.hz-on .ha{margin:6px 0 0 -4px}.hz-on .ha-nav{border-radius:10px}.hz{grid-template-columns:minmax(0,1fr);border-radius:10px}.hz-r{display:none}.hz.open .hz-l{display:none}.hz.open .hz-r{display:flex}.hz.open{position:fixed;inset:46px 0 0;z-index:99;height:auto!important;border:0;border-radius:0}.hz-back{display:grid}.hz-btn.an{display:none}.hz-h{padding:8px;gap:6px}.hz-btn{padding:6px 10px}.hz-b{max-width:84%}.hz-ms{padding:10px 12px}.ha .hz-f textarea{font-size:16px}}
+
+/* Khách nhắn từ Messenger, Zalo OA */
+.hz-av{position:relative}
+.hz-k{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff}
+.hz-k svg{display:block}
