@@ -14,10 +14,13 @@ function hpb_ai_tg_cfg() {
     );
 }
 
-/** Đủ token + chat ID thì mới gửi thông báo. */
+/** Đang tạm tắt: giữ mã bot nhưng không báo tin, không nhận trả lời từ Telegram. */
+function hpb_ai_tg_paused() { return (bool) get_option('hpb_ai_tg_paused', 0); }
+
+/** Đủ token + chat ID và không bị tạm tắt thì mới gửi thông báo. */
 function hpb_ai_tg_ready() {
     $cfg = hpb_ai_tg_cfg();
-    return $cfg['token'] !== '' && $cfg['chat_id'] !== '';
+    return !hpb_ai_tg_paused() && $cfg['token'] !== '' && $cfg['chat_id'] !== '';
 }
 
 function hpb_ai_tg_webhook_url() {
@@ -332,6 +335,11 @@ function hpb_ai_tg_webhook(WP_REST_Request $request) {
     if ($update_id && get_transient('hpb_ai_tg_u_' . $update_id)) return $ok;                 // Telegram gửi lại
     if ($update_id) set_transient('hpb_ai_tg_u_' . $update_id, 1, DAY_IN_SECONDS);
 
+    if (hpb_ai_tg_paused()) {   // nói rõ cho chủ site biết, không để tưởng đã gửi cho khách
+        $chat = (string) ($update['message']['chat']['id'] ?? '');
+        if ($chat !== '' && $chat === $cfg['chat_id']) hpb_ai_tg_reply($chat, 'Telegram đang tạm tắt nên tin này chưa gửi cho khách. Bật lại ở WordPress > Trợ lý AI > Telegram.');
+        return $ok;
+    }
     if (function_exists('hpb_ai_tt_tg_update') && hpb_ai_tt_tg_update($update, $cfg)) return $ok;
     if (!empty($update['callback_query']) && is_array($update['callback_query'])) return hpb_ai_tg_callback($update['callback_query'], $cfg, $ok);
     $edited = is_array($update['edited_message'] ?? null);
@@ -553,6 +561,7 @@ function hpb_ai_tg_status() {
         'webhook_url'      => hpb_ai_tg_webhook_url(),
         'bot'              => (string) get_option('hpb_ai_tg_bot', ''),
         'connected'        => (bool) get_option('hpb_ai_tg_connected', 0),
+        'paused'           => hpb_ai_tg_paused(),
     );
 }
 
@@ -590,6 +599,7 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
         $set = hpb_ai_tg_api('setWebhook', array('url' => $url, 'secret_token' => $s['telegram_secret'], 'allowed_updates' => wp_json_encode(array('message', 'edited_message', 'callback_query', 'message_reaction')), 'drop_pending_updates' => 'true'));
         if (!is_array($set) || empty($set['ok'])) return hpb_ai_error('telegram_webhook', 'Chưa đăng ký được webhook.' . (is_array($set) && !empty($set['description']) ? ' (' . sanitize_text_field((string) $set['description']) . ')' : ' Máy chủ không kết nối được tới Telegram.'), 502);
         update_option('hpb_ai_tg_connected', time(), false);
+        delete_option('hpb_ai_tg_paused');
         delete_transient('hpb_ai_tg_topics');
         hpb_ai_audit('telegram_connect');
         $bot = sanitize_text_field((string) ($me['result']['username'] ?? ''));
@@ -607,6 +617,11 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
         $link = hpb_ai_tg_new_link();
         if (!$link) return hpb_ai_error('telegram_auth', 'Chưa đọc được tên bot. Bấm "Kết nối" lại rồi thử tiếp.', 502);
         return hpb_ai_response(array_merge(hpb_ai_tg_status(), $link, array('message' => 'Đã tạo mã nối mới, dùng được trong 30 phút.')));
+    }
+    if ($action === 'pause' || $action === 'resume') {
+        if ($action === 'pause') update_option('hpb_ai_tg_paused', 1, false); else delete_option('hpb_ai_tg_paused');
+        hpb_ai_audit('telegram_' . $action);
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => $action === 'pause' ? 'Đã tạm tắt Telegram. Tin khách vẫn vào Hộp thư, mã bot vẫn được giữ.' : 'Đã bật lại Telegram.')));
     }
     if ($action === 'check') {   // trang quản trị hỏi: đã bấm Start chưa, website có chặn tin từ Telegram không
         $out = array('waiting' => get_transient('hpb_ai_tg_link') !== false, 'linked' => (bool) get_transient('hpb_ai_tg_linked'), 'problem' => '');
@@ -626,13 +641,14 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
         if ($s['telegram_token'] !== '') hpb_ai_tg_api('deleteWebhook', array());
         delete_option('hpb_ai_tg_connected');
         delete_option('hpb_ai_tg_bot');
+        delete_option('hpb_ai_tg_paused');
         delete_transient('hpb_ai_tg_link');
         delete_transient('hpb_ai_tg_topics');
         $s['telegram_token'] = '';
         $s['telegram_chat_id'] = '';
         update_option('hpb_ai_settings', $s, false);
         hpb_ai_audit('telegram_disconnect');
-        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => 'Đã ngắt kết nối và xoá mã bot khỏi website.')));
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => 'Đã gỡ Telegram khỏi website. Muốn dùng lại thì dán mã bot như lần đầu.')));
     }
     return hpb_ai_error('action', 'Thao tác không hợp lệ.');
 }

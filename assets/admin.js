@@ -94,6 +94,12 @@ const step=(n,title,done)=>{const c=el('section','ha-card ha-step'+(done?' done'
 const list=(items)=>{const o=el('ol','ha-step-list');items.forEach(i=>o.append(el('li','',i)));return o;};
 const linked=!!(d.connected&&d.chat_id);
 const call=async(action,extra={})=>{const x=await api('telegram',{action,...extra});if(x.message)toast(x.message);return x;};
+// Đã nối: bật, tắt, gỡ nằm ngay trên cùng
+const remove=()=>confirmDialog('Gỡ Telegram khỏi website này? Mã bot đã lưu sẽ bị xoá. Tin khách vẫn vào Hộp thư, các kênh khác không ảnh hưởng.',async()=>{await call('disconnect');pending=null;navigate('telegram');});
+if(d.token_configured){const c=el('section','ha-card ha-kenh'+(d.paused?' tat':'')),t=el('div'),a=el('div','ha-actions');
+t.append(el('h3','',d.paused?'Telegram đang tạm tắt':linked?'Telegram đang bật':'Telegram chưa nối xong'),el('p','ha-muted',d.paused?'Khách nhắn không báo về Telegram. Tin vẫn nằm trong Hộp thư.':linked?'Khách nhắn là báo về bot'+(d.bot?' @'+d.bot:'')+'.':'Làm tiếp bước còn lại bên dưới, hoặc gỡ ra nếu không dùng nữa.'));
+if(linked)a.append(btn(d.paused?'Bật lại':'Tạm tắt',async()=>{await call(d.paused?'resume':'pause');navigate('telegram');},d.paused?'ha-button primary':'ha-button'));
+a.append(btn('Gỡ Telegram',remove,'ha-button xoa'));c.append(t,a);main.append(c);}
 // 1. Tạo bot
 const s1=step(1,'Tạo bot trên Telegram',d.token_configured);
 if(!d.token_configured)s1.append(list(['Bấm nút bên dưới để mở @BotFather (tài khoản chính thức của Telegram, có dấu tích xanh), rồi bấm Start.','Gửi: /newbot','Đặt tên hiển thị, ví dụ: Trợ lý website.','Đặt tên đăng nhập, viết liền không dấu và kết thúc bằng bot, ví dụ: tenshop_web_bot. Báo trùng thì thêm số.','BotFather gửi lại 1 mã dài có dấu hai chấm ở giữa. Chạm vào mã để sao chép.']),link('Mở @BotFather','https://t.me/BotFather'));
@@ -118,7 +124,7 @@ else{s3.append(linkBox,fresh);showLink(pending||await api('telegram',{action:'li
 if(d.connected){const more=el('details','ha-step-more'),chat=field('Chat ID','telegram_chat_id',d.chat_id||''),r=el('div','ha-inline');more.append(el('summary','','Nhập Chat ID bằng tay (dùng cho nhóm)'),el('p','ha-muted','Thêm bot vào nhóm, gửi /id trong nhóm, rồi dán số bot trả lời vào đây. Số của nhóm có dấu trừ ở đầu. Muốn mỗi khách 1 khung riêng thì bật Chủ đề cho nhóm và cho bot làm quản trị viên có quyền quản lý chủ đề.'));
 r.append(chat,btn('Lưu và gửi thử',async()=>{const v=chat.querySelector('input').value.trim();if(!v){toast('Nhập Chat ID trước đã.',true);return;}await call('test',{telegram_chat_id:v});navigate('telegram');}));more.append(r);s3.append(more);}
 const help=card('Chưa thấy tin báo?'),ha=el('div','ha-actions');help.append(list(['Bấm "Gửi tin thử". Không nhận được thì mở lại bot, bấm Start rồi thử lần nữa.','Tin thử có mà tin khách không có: mở website bằng cửa sổ ẩn danh và nhắn thử 1 câu.','Nhận được tin mà trả lời không tới khách: tường lửa hoặc plugin bảo mật đang chặn địa chỉ '+d.webhook_url]),ha);ha.append(link('Xem hướng dẫn có hình','https://hmarketing.vn/plugin-wordpress/#noi-telegram'));
-if(d.token_configured)ha.append(btn('Ngắt kết nối và xoá mã bot',()=>confirmDialog('Ngắt Telegram khỏi website này và xoá mã bot đã lưu?',async()=>{await call('disconnect');pending=null;navigate('telegram');})));main.append(help);}
+main.append(help);}
 let pending=null;
 async function navigate(v){view=v;document.body.classList.toggle('hz-on',v==='inbox');const ticket=++viewEpoch;clearInterval(poll);main.replaceChildren(el('p','ha-loading','Đang tải…'));root.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));try{main.replaceChildren();await ({overview,inbox,knowledge,missed,testing,delivery,telegram,settings})[v]();if(ticket===viewEpoch)main.focus({preventScroll:true})}catch(e){if(ticket===viewEpoch)main.replaceChildren(empty('Chưa tải được dữ liệu',e.message),btn('Thử lại',()=>navigate(v)));}}
 root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.view));const first=location.hash.slice(1);navigate(first&&root.querySelector('[data-view="'+CSS.escape(first)+'"]')?first:'overview');
