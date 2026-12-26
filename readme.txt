@@ -4,7 +4,7 @@ Tags: chatbot, ai, live chat, telegram, lead
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 3.7.2
+Stable tag: 3.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,11 +46,12 @@ Hãy ghi rõ các dịch vụ này trong trang chính sách riêng tư của web
 
 == Installation ==
 
-1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.7.2.zip`, bấm Cài đặt rồi Kích hoạt.
+1. Vào Plugin > Cài mới > Tải plugin lên, chọn file `hpb-ai-chatbot-3.8.0.zip`, bấm Cài đặt rồi Kích hoạt.
 2. Vào Trợ lý AI > Cài đặt > Kết nối AI: chọn nhà cung cấp, nhập model và API key của bạn.
 3. Ở mục "Mẫu theo ngành", chọn ngành, bấm "Áp dụng mẫu". Nhập tên doanh nghiệp, điện thoại, Zalo, địa chỉ, giờ làm việc rồi bấm "Lưu tất cả cài đặt".
 4. Vào tab Kiến thức, bấm "Quét website", mở từng nguồn để xem và duyệt. Thêm bảng giá, chính sách bằng "Thêm nguồn".
-5. Vào tab Kiểm thử AI hỏi thử vài câu, sau đó mở website để xem ô chat. Nếu muốn nhận tin qua Telegram hoặc ghi khách vào Google Sheet, làm theo hướng dẫn ngay trong 2 mục tương ứng ở trang Cài đặt.
+5. Vào tab Kiểm thử AI hỏi thử vài câu, sau đó mở website để xem ô chat.
+6. Muốn nhận tin qua Telegram: mở tab Telegram, làm theo 3 bước trên màn hình. Muốn ghi khách vào Google Sheet: làm theo mục "Đẩy khách ra ngoài" ở tab Cài đặt.
 
 == Frequently Asked Questions ==
 
@@ -68,7 +69,7 @@ Mặc định là Google Gemini với model gemini-2.5-flash. Bạn có thể đ
 
 = Kết nối Telegram thế nào? =
 
-Tạo bot với @BotFather, dán token vào mục Telegram, bấm "Kết nối Telegram". Mở bot, bấm Start, nhắn `/id` để lấy Chat ID, dán vào ô Chat ID rồi bấm "Gửi tin thử". Website phải chạy HTTPS. Lệnh dùng trên Telegram: `/khach`, `/ai số`, `/dong số`, hoặc `#số nội dung` để nhắn đúng 1 khách.
+Vào Trợ lý AI > Telegram. Tạo bot với @BotFather, dán mã bot, bấm "Kết nối", rồi bấm "Mở bot trên Telegram" và bấm Start. Plugin tự nhận ra Chat ID. Dùng cho nhóm thì mở "Nhập Chat ID bằng tay". Website phải chạy HTTPS. Lệnh dùng trên Telegram: `/khach`, `/ai số`, `/dong số`, hoặc `#số nội dung` để nhắn đúng 1 khách.
 
 = Ghi khách vào Google Sheet thế nào? =
 
@@ -99,6 +100,12 @@ Vào Trợ lý AI > Cài đặt > "Vị trí nút chat". Nếu website có bộ 
 Mặc định dữ liệu được giữ lại. Muốn xoá sạch, bật "Xóa dữ liệu khi gỡ cài đặt plugin" trước khi gỡ.
 
 == Changelog ==
+
+= 3.8.0 =
+* Mới: tab Telegram riêng, có hướng dẫn 3 bước và ô nhập mã bot ngay trên cùng.
+* Mới: bấm Start là nối xong, không phải tự tìm Chat ID.
+* Báo rõ khi tường lửa của website chặn tin từ Telegram.
+* Thêm nút "Nối Telegram" ở trang Plugin và tab Tổng quan.
 
 = 3.7.2 =
 * Tin trả lời hiện kiểu Messenger, bấm vào tin trích dẫn để về tin gốc.

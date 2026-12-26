@@ -1,7 +1,7 @@
 <?php
 /**
  * Telegram 2 chiều: khách nhắn ở ô chat web -> báo về Telegram; trả lời trên Telegram -> hiện ngay trong khung chat của khách.
- * Cấu hình (bot token, chat ID) nhập trong Trợ lý AI > Cài đặt; mã bí mật webhook tự sinh khi bấm "Kết nối Telegram".
+ * Cấu hình (bot token, chat ID) nhập trong Trợ lý AI > Telegram; mã bí mật webhook tự sinh khi bấm "Kết nối Telegram".
  */
 if (!defined('ABSPATH')) exit;
 
@@ -342,9 +342,27 @@ function hpb_ai_tg_webhook(WP_REST_Request $request) {
     $text = trim((string) ($message['text'] ?? $message['caption'] ?? ''));
     $thread = !empty($message['is_topic_message']) ? (int) ($message['message_thread_id'] ?? 0) : 0;
 
+    // Chủ site bấm Start từ đường dẫn có mã dùng 1 lần (tạo trong trang quản trị, hết hạn sau 30 phút): tự ghi Chat ID.
+    if (!$edited && $from_chat !== '' && preg_match('/^\/start(?:@\w+)?\s+([A-Za-z0-9]{20,40})\s*$/', $text, $x)) {
+        $code = get_transient('hpb_ai_tg_link');
+        if (is_string($code) && $code !== '' && hash_equals($code, $x[1]) && hpb_ai_tg_valid_chat($from_chat)) {
+            delete_transient('hpb_ai_tg_link');
+            delete_transient('hpb_ai_tg_topics');
+            set_transient('hpb_ai_tg_linked', 1, 5 * MINUTE_IN_SECONDS);
+            $s = hpb_ai_get_settings();
+            $s['telegram_chat_id'] = $from_chat;
+            update_option('hpb_ai_settings', $s, false);
+            hpb_ai_audit('telegram_link');
+            hpb_ai_tg_reply($from_chat, '✅ Đã nối với ' . wp_parse_url(home_url(), PHP_URL_HOST) . ".\nTừ giờ khách nhắn trên website là báo về đây, gõ trả lời ngay tại đây là khách nhận được.\n/khach: danh sách khách đang chat.", $message_id, $thread);
+        } elseif ($from_chat !== $cfg['chat_id']) {
+            hpb_ai_tg_reply($from_chat, 'Mã nối đã hết hạn. Vào WordPress > Trợ lý AI > Telegram, bấm "Lấy mã nối mới" rồi thử lại.', $message_id, $thread);
+        }
+        return $ok;
+    }
+
     // /id: bot trả lại Chat ID của chính cuộc trò chuyện đó, để chủ site dán vào ô cài đặt. Không lộ thông tin nào khác.
     if (!$edited && $from_chat !== '' && preg_match('/^\/id(@\w+)?\s*$/i', $text)) {
-        hpb_ai_tg_reply($from_chat, 'Chat ID: ' . $from_chat . "\nDán số này vào ô \"Telegram Chat ID\" trong Trợ lý AI > Cài đặt.", $message_id, $thread);
+        hpb_ai_tg_reply($from_chat, 'Chat ID: ' . $from_chat . "\nDán số này vào ô \"Chat ID\" trong Trợ lý AI > Telegram, mục Nhập Chat ID bằng tay.", $message_id, $thread);
         return $ok;
     }
     if ($cfg['chat_id'] === '' || $from_chat !== $cfg['chat_id']) return $ok;                 // chỉ nhận từ chat đã cấu hình
@@ -515,6 +533,16 @@ function hpb_ai_tg_valid_chat($chat) {
     return is_string($chat) && (bool) preg_match('/^(-?[0-9]{4,20}|@[A-Za-z0-9_]{4,40})$/D', $chat);
 }
 
+/** Đường dẫn mở bot kèm mã dùng 1 lần: chủ site bấm Start là plugin tự biết Chat ID. */
+function hpb_ai_tg_new_link() {
+    $bot = (string) get_option('hpb_ai_tg_bot', '');
+    if ($bot === '') return array();
+    $code = wp_generate_password(28, false, false);
+    delete_transient('hpb_ai_tg_linked');
+    set_transient('hpb_ai_tg_link', $code, 30 * MINUTE_IN_SECONDS);
+    return array('link' => 'https://t.me/' . $bot . '?start=' . $code, 'command' => '/start ' . $code);
+}
+
 /** Trạng thái hiển thị ở trang cài đặt. Không bao giờ trả token đầy đủ hay mã bí mật webhook. */
 function hpb_ai_tg_status() {
     $cfg = hpb_ai_tg_cfg();
@@ -523,6 +551,7 @@ function hpb_ai_tg_status() {
         'token_masked'     => hpb_ai_mask_secret($cfg['token']),
         'chat_id'          => $cfg['chat_id'],
         'webhook_url'      => hpb_ai_tg_webhook_url(),
+        'bot'              => (string) get_option('hpb_ai_tg_bot', ''),
         'connected'        => (bool) get_option('hpb_ai_tg_connected', 0),
     );
 }
@@ -539,7 +568,7 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
     if (isset($input['telegram_token']) && is_string($input['telegram_token']) && trim($input['telegram_token']) !== '') {
         $token = trim(sanitize_text_field($input['telegram_token']));
         if (!hpb_ai_tg_valid_token($token)) return hpb_ai_error('telegram_token', 'Bot token không đúng dạng. Lấy token từ @BotFather (dạng 123456789:AA...).');
-        if ($token !== $s['telegram_token']) { $s['telegram_token'] = $token; $changed = true; delete_option('hpb_ai_tg_connected'); }
+        if ($token !== $s['telegram_token']) { $s['telegram_token'] = $token; $changed = true; delete_option('hpb_ai_tg_connected'); delete_option('hpb_ai_tg_bot'); }
     }
     if (isset($input['telegram_chat_id']) && is_string($input['telegram_chat_id']) && trim($input['telegram_chat_id']) !== '') {
         $chat = trim(sanitize_text_field($input['telegram_chat_id']));
@@ -564,9 +593,28 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
         delete_transient('hpb_ai_tg_topics');
         hpb_ai_audit('telegram_connect');
         $bot = sanitize_text_field((string) ($me['result']['username'] ?? ''));
+        update_option('hpb_ai_tg_bot', preg_replace('/\W/', '', $bot), false);
         $message = 'Đã kết nối bot' . ($bot !== '' ? ' @' . $bot : '') . '.';
-        $message .= $s['telegram_chat_id'] === '' ? ' Mở Telegram, nhắn /id cho bot để lấy Chat ID rồi dán vào ô bên dưới.' : ' Bấm "Gửi tin thử" để kiểm tra.';
-        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => $message, 'bot' => $bot)));
+        $message .= $s['telegram_chat_id'] === '' ? ' Còn 1 bước: mở bot trên Telegram và bấm Start.' : ' Bấm "Gửi tin thử" để kiểm tra.';
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), $s['telegram_chat_id'] === '' ? hpb_ai_tg_new_link() : array(), array('message' => $message)));
+    }
+    if ($action === 'link') {
+        if (!get_option('hpb_ai_tg_connected', 0)) return hpb_ai_error('telegram_setup', 'Dán mã bot và bấm "Kết nối" trước.');
+        if (get_option('hpb_ai_tg_bot', '') === '') {   // website nối từ bản cũ chưa lưu tên bot
+            $me = hpb_ai_tg_api('getMe', array());
+            update_option('hpb_ai_tg_bot', preg_replace('/\W/', '', (string) ($me['result']['username'] ?? '')), false);
+        }
+        $link = hpb_ai_tg_new_link();
+        if (!$link) return hpb_ai_error('telegram_auth', 'Chưa đọc được tên bot. Bấm "Kết nối" lại rồi thử tiếp.', 502);
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), $link, array('message' => 'Đã tạo mã nối mới, dùng được trong 30 phút.')));
+    }
+    if ($action === 'check') {   // trang quản trị hỏi: đã bấm Start chưa, website có chặn tin từ Telegram không
+        $out = array('waiting' => get_transient('hpb_ai_tg_link') !== false, 'linked' => (bool) get_transient('hpb_ai_tg_linked'), 'problem' => '');
+        if (!empty($input['deep'])) {
+            $info = hpb_ai_tg_api('getWebhookInfo', array());
+            if ((int) ($info['result']['last_error_date'] ?? 0) > time() - 10 * MINUTE_IN_SECONDS) $out['problem'] = sanitize_text_field((string) ($info['result']['last_error_message'] ?? ''));
+        }
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), $out));
     }
     if ($action === 'test') {
         if ($s['telegram_token'] === '' || $s['telegram_chat_id'] === '') return hpb_ai_error('telegram_setup', 'Cần đủ bot token và Chat ID để gửi tin thử.');
@@ -577,8 +625,14 @@ function hpb_ai_tg_admin(WP_REST_Request $request) {
     if ($action === 'disconnect') {
         if ($s['telegram_token'] !== '') hpb_ai_tg_api('deleteWebhook', array());
         delete_option('hpb_ai_tg_connected');
+        delete_option('hpb_ai_tg_bot');
+        delete_transient('hpb_ai_tg_link');
+        delete_transient('hpb_ai_tg_topics');
+        $s['telegram_token'] = '';
+        $s['telegram_chat_id'] = '';
+        update_option('hpb_ai_settings', $s, false);
         hpb_ai_audit('telegram_disconnect');
-        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => 'Đã ngắt webhook Telegram. Token và Chat ID vẫn được giữ.')));
+        return hpb_ai_response(array_merge(hpb_ai_tg_status(), array('message' => 'Đã ngắt kết nối và xoá mã bot khỏi website.')));
     }
     return hpb_ai_error('action', 'Thao tác không hợp lệ.');
 }

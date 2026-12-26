@@ -8,4 +8,4 @@ $admin=get_role('administrator');if($admin)$admin->remove_cap('hpb_ai_agent');re
 // Data is retained unless an administrator explicitly enabled deletion before uninstall.
 if(empty($s['delete_on_uninstall']))return;
 global $wpdb;foreach(array('sessions','messages','knowledge','kb_terms','sources','requests','limits','jobs','attachments','audit') as $name)$wpdb->query('DROP TABLE IF EXISTS `'.$wpdb->prefix.'ai_'.$name.'`');
-foreach(array('hpb_ai_settings','hpb_ai_v3_schema','hpb_ai_db_version','hpb_ai_health','hpb_ai_kb_last_build','hpb_ai_tg_last','hpb_ai_tg_recent','hpb_ai_tg_connected','hpb_ai_missed_done','hpb_ai_inbox_schema','hpb_ai_tt_schema','hpb_ai_tt_tg') as $key)delete_option($key);
+foreach(array('hpb_ai_settings','hpb_ai_v3_schema','hpb_ai_db_version','hpb_ai_health','hpb_ai_kb_last_build','hpb_ai_tg_last','hpb_ai_tg_recent','hpb_ai_tg_connected','hpb_ai_tg_bot','hpb_ai_missed_done','hpb_ai_inbox_schema','hpb_ai_tt_schema','hpb_ai_tt_tg') as $key)delete_option($key);

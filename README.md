@@ -32,7 +32,7 @@ Yêu cầu WordPress 6.5 trở lên, PHP 8.1 trở lên.
 2. Vào **Plugin → Cài mới → Tải plugin lên**, chọn file rồi kích hoạt.
 3. Mở **Trợ lý AI → Cài đặt**, chọn nhà cung cấp AI và dán khoá API.
 4. Chọn ngành, bấm **Áp dụng mẫu**.
-5. Dán token bot Telegram, bấm **Kết nối**.
+5. Mở tab **Telegram**, dán mã bot lấy từ @BotFather, bấm **Kết nối**, rồi mở bot bấm **Start**. [Hướng dẫn có hình](https://hmarketing.vn/plugin-wordpress/#noi-telegram).
 
 Nên tải từ Releases thay vì nút "Code → Download ZIP", vì file từ Releases có đúng tên thư mục để WordPress nhận bản cập nhật.
 
